@@ -155,13 +155,13 @@ svg text{font-family:inherit}
   <li><b>표준점수÷최고점 비율</b>(숭실대·아주대·숙명여대): 합격선 점수가 오히려 올라갑니다.</li>
   <li><b>백분위 반영</b>(단국대·가천대): 척도는 같지만 영어 1등급이 크게 늘어 2등급이 상대적으로 불리해졌습니다.</li>
  </ul>
- <p class="s">그래서 지난해 점수를 그대로 비교하지 않고, 과거 공식 70%컷을 그해 수능 분포에서 같은 백분위로 바꾼 뒤 2027 분포·산식으로 다시 환산했습니다(2026 0.6 · 2025 0.25 · 2024 0.15 가중).</p>
+ <p class="s">그래서 지난해 점수를 그대로 비교하지 않고, 과거 공식 70%컷을 그해 수능 분포에서 같은 백분위로 바꾼 뒤 2027 분포·산식으로 다시 환산했습니다(2026 60% · 2025 25% · 2024 15% 가중). 2027 점수 눈금은 2025와 거의 같지만 지원자 수·졸업생 비율·사탐 선택 비율은 2026에 가까워 2026 중심을 기준으로 삼았습니다. 2025 중심으로 계산하면 판정이 달라지는 모집단위는 상세 화면에 따로 표시합니다.</p>
 </div></section>
 <section class="band plane" id="info"><div class="w">
  <h2>판정 기준과 근거</h2>
  <div class="rule" id="rule"></div>
  <p class="s">사설 예측(입시캐스트)보다 아이 점수가 낮으면 한 단계 낮춰 판정했습니다. 재수가 어려운 상황을 반영한 보수적 기준입니다. 합격 확률(%)은 공식 근거가 없어 제시하지 않습니다.</p>
- <details><summary>분석 요약</summary><ul class="l" id="sum"></ul></details>
+ <details><summary id="sumt">분석 요약</summary><ul class="l" id="sum"></ul></details>
  <details><summary>자료의 한계</summary><ul class="l" id="lim"></ul></details>
  <details><summary>출처</summary><ul class="l" id="srcs"></ul></details>
 </div></section>
@@ -214,6 +214,7 @@ function init(){
  $('et').innerHTML=`<tr><th>항목</th>${D.exam.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`+D.exam.rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i&&i===r.length-1?'<b>'+esc(v??'–')+'</b>':esc(v??'–')}</td>`).join('')}</tr>`).join('');
  $('esrc').textContent='출처: '+D.exam.src;
  $('rule').innerHTML=[['안정','+10점 이상'],['적정','+3 ~ +10점'],['소신','−5 ~ +3점'],['상향','−5점 미만']].map(x=>`<div>${chip(x[0])}<span>${x[1]} · ${ST[x[0]]}</span></div>`).join('')+'<p class="s">아이 환산점수 − 2027 예상 70%컷, 1000점 기준.</p>';
+ if(D.summaryTitle)$('sumt').textContent=D.summaryTitle;
  $('sum').innerHTML=D.summary.map(x=>`<li>${esc(x)}</li>`).join('');
  $('lim').innerHTML=D.lim.map(x=>`<li>${esc(x)}</li>`).join('');
  $('srcs').innerHTML=D.sources.map(x=>`<li>${esc(x[0])}: <a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[1])}</a></li>`).join('');
@@ -252,8 +253,9 @@ function open(id){
  ${gauge(r,true)}
  <h3>최근 3개년 70%컷 추이</h3>
  ${has27?`<p class="s">각 연도 공식 70%컷을 2027 산식·수능 분포로 다시 환산한 값입니다. 가로선은 아이 점수입니다.</p><svg id="trend" role="img" aria-label="연도별 70%컷 추이"></svg>`:`<p class="s">${r.years.some(y=>y.c70!=null)?'연도별 산식이 달라 2027 기준으로 다시 환산한 추이는 없습니다. 아래 표의 공식 원자료를 참고하세요.':'공개된 공식 점수 입결이 없습니다.'}</p>`}
- ${ys.length?`<div class="tw"><table><tr><th>연도</th><th>모집</th><th>경쟁률</th><th>충원</th><th>공식 70%컷</th></tr>${ys.map(y=>`<tr><td>${y.y}</td><td>${y.n??'–'}</td><td>${y.comp!=null?esc(y.comp)+':1':'–'}</td><td>${y.fill!=null?esc(y.fill)+'명'+(y.n?` (${Math.round(y.fill/y.n*100)}%)`:''):'–'}</td><td>${y.c70!=null?fx(y.c70):(y.avg!=null?'평균 '+fx(y.avg):'–')}</td></tr>`).join('')}</table></div>
+ ${ys.length?`<div class="tw"><table><tr><th>연도</th><th>모집</th><th>경쟁률</th><th>충원</th><th>공식 70%컷</th></tr>${ys.map(y=>`<tr><td>${y.y}</td><td>${y.n??'–'}</td><td>${y.comp!=null?esc(y.comp)+':1':'–'}</td><td>${y.fill!=null?esc(y.fill)+'명'+(y.n?` (${Math.round(y.fill/y.n*100)}%)`:''):'–'}</td><td>${y.c70!=null?fx(y.c70):y.ref!=null?'참고 '+fx(y.ref):(y.avg!=null?'평균 '+fx(y.avg):'–')}</td></tr>`).join('')}</table></div>
  <p class="s">공식 70%컷은 그해 대학 산식 그대로의 값이라 연도끼리 직접 비교하지 않습니다.${ys.filter(y=>y.note).map(y=>' '+esc(y.note)).join('')}</p>`:''}
+ ${r.jB&&r.jB!==r.j?`<h3>2025 중심으로 보면</h3><p>2025 입결에 가중치를 더 주면(2025 50% · 2026 35% · 2024 15%) 예상 70%컷 ${fx(r.pB)}, 차이 ${sg(r.dB)}점(1000점 기준)으로 ${chip(r.jB)} 판정입니다. 2026 지원자 구성이 2027과 더 비슷해 기준 판정은 2026 중심을 유지했습니다.</p>`:''}
  <h3>판단 근거</h3><p>${esc(r.basis)}</p>
  <h3>사설 예측과 교차검증</h3><p>${esc(r.x)}</p>
  <h3>산출 방법</h3><p class="s">${esc(r.method)}</p>`;
