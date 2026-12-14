@@ -124,7 +124,7 @@ svg text{font-family:inherit}
 @media(max-width:420px){.item{grid-template-columns:minmax(0,1fr) 100px}.me b{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head><body>
-<div id="lock"><form id="kf"><h2>2027 정시 지원 분석</h2><p class="sub">받은 링크로 열면 바로 보입니다. 키만 받았다면 아래에 붙여 넣어 주세요.</p><input id="kin" autocomplete="off" placeholder="키 입력" aria-label="키"><button>열기</button><div id="err" role="alert"></div></form></div>
+<div id="lock" hidden><form id="kf"><h2>2027 정시 지원 분석</h2><p class="sub">받은 링크로 열면 바로 보입니다. 키만 받았다면 아래에 붙여 넣어 주세요.</p><input id="kin" autocomplete="off" placeholder="키 입력" aria-label="키"><button>열기</button><div id="err" role="alert"></div></form></div>
 <div id="app" hidden>
 <div class="top"><div class="w"><b>2027 정시</b><nav class="scroll" aria-label="바로가기"><a href="#combo">추천 조합</a><a href="#list">전체 학과</a><a href="#exam">수능 변화</a><a href="#info">기준·근거</a></nav></div></div>
 <section class="band" id="combo"><div class="w">
@@ -186,7 +186,11 @@ const P=d=>Math.max(1,Math.min(99,d+40)); // 차이 −40…+60점 → 막대 0�
 let D,cur=1,gi=0;
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const u64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return b64(s)};
+async function plain(){
+ try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)return false;D=await r.json();$('lock').hidden=true;$('app').hidden=false;init();return true}catch(e){return false}
+}
 async function unlock(k){
+ $('lock').hidden=false;
  if(!k)return;
  try{
   const enc=await (await fetch('data.enc.json',{cache:'no-store'})).json();
@@ -264,7 +268,7 @@ function open(id){
  const ys=r.years.filter(y=>y.c70!=null||y.comp!=null||y.fill!=null);
  const has27=r.years.some(y=>y.c27);
  $('sbody').innerHTML=`<div class="big"><div><span>아이 환산점수</span><b>${fx(r.s)}</b></div><div><span>2027 예상 70%컷</span><b>${r.p==null?'산출 불가':fx(r.p)}</b>${r.lo!=null&&r.lo!==r.hi?`<span>${fx(r.lo)}~${fx(r.hi)}</span>`:''}</div><div><span>차이(1000점 기준)</span><b>${sg(r.d1)}</b>${r.df!=null&&sg(r.df)!==sg(r.d1)?`<span>원점수 ${sg(r.df)}</span>`:''}</div></div>
- <p class="s">${esc(r.scale)}${r.lo!=null&&r.lo!==r.hi?' · 예상 70%컷 범위는 영어 2등급~1등급 합격자 가정':''}</p>
+ <p class="s">${esc(r.scale)}${r.lo!=null&&r.lo!==r.hi?(r.rl?` · 예상 70%컷 범위는 ${esc(r.rl)}`:' · 예상 70%컷 범위는 영어 2등급~1등급 합격자 가정'):''}</p>
  ${gauge(r,true)}
  <h3>최근 3개년 70%컷 추이</h3>
  ${has27?`<p class="s">각 연도 공식 70%컷을 2027 산식·수능 분포로 다시 환산한 값입니다. 가로선은 아이 점수입니다.</p><svg id="trend" role="img" aria-label="연도별 70%컷 추이"></svg>`:`<p class="s">${r.years.some(y=>y.c70!=null)?'연도별 산식이 달라 2027 기준으로 다시 환산한 추이는 없습니다. 아래 표의 공식 원자료를 참고하세요.':'공개된 공식 점수 입결이 없습니다.'}</p>`}
@@ -297,6 +301,6 @@ function trend(r){
 $('close').onclick=()=>$('sheet').close();
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.close()});
 addEventListener('hashchange',()=>{if(!D)unlock(location.hash.slice(1))});
-unlock(location.hash.slice(1));
+plain().then(ok=>{if(!ok)unlock(location.hash.slice(1))});
 }
 </script></body></html>
