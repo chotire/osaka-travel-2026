@@ -79,7 +79,7 @@ small,.s{font-size:13px;color:var(--mute)}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 4px 14px #0003;cursor:pointer}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:4px 0 8px}
 .two div{background:var(--plane);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45}.two b{display:block;font-size:14px;margin-bottom:2px}.two span{color:var(--mute)}
-.yt .c{background:color-mix(in srgb,var(--hi) 22%,transparent)}
+.yt .c,.ct .c,.et9 .c{background:color-mix(in srgb,var(--hi) 22%,transparent)}
 .yt th small{display:block;font-weight:400}.how summary{min-height:40px;font-size:14px}.yt small{color:var(--mute);font-size:12px}
 .gloss{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:0 0 18px}
 .gloss summary{font-size:15px}
@@ -122,6 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
 th{font-size:13px;color:var(--mute);font-weight:600}
+.ct th,.ct td{text-align:left;vertical-align:top}.ct th:last-child,.ct td:last-child{text-align:right;white-space:nowrap}.ct td:nth-child(1),.ct td:nth-child(2){white-space:nowrap}.et9 th,.et9 td{text-align:center;padding:8px 2px;font-size:13px}.et9 th{font-size:11px}.cth{font-size:14px;margin:14px 0 2px}
 ul.l{padding-left:18px;margin:8px 0}ul.l li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:4px 0}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;list-style:none}
@@ -417,6 +418,16 @@ function item(r,byU){
  if(d!=null){const z=40,e=P(d),l=Math.min(z,e),w=Math.abs(e-z)||1;
   bar=`<i style="--c:var(--${esc(r.j)});left:${l}%;width:${w}%"></i><b style="${d>=0?'left:0':'right:0'}">${sg(d)}</b>`}
  return `<button type="button" class="item" data-id="${r.id}"><div><div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}${r.tier==='보조'?'<span class="tag">그 외 수도권</span>':''}${r.carry?'<span class="tag">이월 시 모집</span>':''}</div><div class="pm">${esc(r.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${byU?chip(r.j)+' ':''}${sgt(r)}</div><div class="bar" aria-label="점수 차이 ${sg(d)}">${bar}</div></button>`}
+function calcSec(r){
+ const c=D.calc&&D.calc[r.ck];if(!c)return'';
+ return `<h3>반영비율과 환산점수 계산</h3><p><b>2027 수능 반영비율</b> ${esc(c.ratio)}</p>
+ <div class="tw"><table class="ct"><tr><th>영역</th><th>반영</th><th>학생 성적 · 계산</th><th class="c">점수</th></tr>${c.rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td class="c"><b>${fx(x[3])}</b></td></tr>`).join('')}<tr><td colspan="3"><b>합계 = 학생 환산점수</b></td><td class="c"><b>${fx(c.total)}</b></td></tr></table></div>
+ ${c.extra?`<p class="s">${esc(c.extra)}</p>`:''}
+ <h4 class="cth">영어 등급별 환산점수${c.engu&&c.engu!=='점'?` (${esc(c.engu)})`:''}</h4>
+ <div class="tw"><table class="et9"><tr>${c.eng.map((v,i)=>`<th${i===1?' class="c"':''}>${i+1}등급</th>`).join('')}</tr><tr>${c.eng.map((v,i)=>`<td${i===1?' class="c"':''}>${i===1?'<b>':''}${esc(v)}${i===1?'</b>':''}</td>`).join('')}</tr></table></div>
+ <dl class="kv"><dt>탐구 반영</dt><dd>${esc(c.tam)}</dd></dl>
+ ${c.note?`<p class="s">${esc(c.note)}</p>`:''}
+ <p class="s">각 대학 2027학년도 정시 모집요강의 수능 반영방법을 옮긴 것이며, 색칠한 칸이 학생(영어 2등급)에 해당합니다. 원서 접수 전에 모집요강 원문으로 다시 확인하세요.</p>`}
 function open(id){
  const r=D.rows[id];if(!r)return;
  $('sht').innerHTML=`<div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}</div><div class="pm">${esc(r.m)}</div><div style="margin-top:4px">${chip(r.j)} <span class="s">${esc(r.st||ST[r.j])}${r.j0&&r.j0!==r.j?` (공식 입결 기준 ${esc(r.j0)}에서 조정)`:''}</span></div>`;
@@ -426,6 +437,7 @@ function open(id){
  <div class="addbox"><span>추가합격률 (연도 모집 / 추가합격)</span><b>${r.addavg==null?'미확인':'평균 '+Math.round(r.addavg)+'%'}</b><div>${(r.adds||[]).slice().sort((a,b)=>a.y-b.y).map(a=>`<span>${esc(a.y)} ${a.n!=null?esc(a.n)+' / ':''}${a.add!=null?esc(a.add)+'명':'미확인'}${a.rate!=null?' · '+esc(a.rate)+'%':''}</span>`).join('')}</div></div>
  <p class="s">${esc(r.scale)}${r.lo!=null&&r.lo!==r.hi?(r.rl?` · 예상 70%컷 범위는 ${esc(r.rl)}`:' · 예상 70%컷 범위는 영어 2등급~1등급 합격자 가정'):''}</p>
  ${gauge(r,true)}
+ ${calcSec(r)}
  ${r.dept&&(r.dept.learn||r.dept.career)?`<h3>학과 소개</h3><dl class="kv">${r.dept.learn?`<dt>배우는 내용</dt><dd>${esc(r.dept.learn)}</dd>`:''}${r.dept.career?`<dt>진로</dt><dd>${esc(r.dept.career)}</dd>`:''}</dl>${r.dept.note?`<p class="s">${esc(r.dept.note)}</p>`:''}${r.dept.src||r.dept.basis?`<p class="s">출처: ${r.dept.src&&/^https?:/.test(r.dept.src)?`<a href="${esc(r.dept.src)}" target="_blank" rel="noopener">${esc(r.dept.basis||'학과 홈페이지')}</a>`:esc(r.dept.basis||r.dept.src)}</p>`:''}`:''}
  <h3>최근 3개년 입결</h3>
  <div class="two"><div><b>당시 공식 70%컷</b><span>대학이 발표한 그해 점수. 그해 시험 난이도와 그해 산식 그대로라 연도마다 눈금이 다릅니다.</span></div><div><b>2027 기준 환산</b><span>같은 70%컷을 올해 수능·올해 산식으로 다시 계산한 점수. 학생 점수와 바로 비교할 수 있는 값입니다.</span></div></div>
