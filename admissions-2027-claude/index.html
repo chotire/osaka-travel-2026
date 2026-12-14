@@ -147,6 +147,17 @@ dialog::backdrop{background:#0008}
 svg text{font-family:inherit}
 #trend{width:100%;height:210px;display:block}
 .tip{font-size:13px;color:var(--mute)}
+.note{border-left:4px solid var(--hi);background:var(--plane);border-radius:0 10px 10px 0;padding:10px 12px;margin:0 0 18px;font-size:14px;line-height:1.5}
+.note a{font-weight:700;white-space:nowrap}
+.sgt{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:0 6px;margin:4px 4px 0 0;line-height:1.6;white-space:nowrap}
+.sgt.up{background:color-mix(in srgb,var(--상향) 15%,transparent);color:var(--상향)}
+.sgt.down{background:color-mix(in srgb,var(--안정) 15%,transparent);color:var(--안정)}
+.sgt.hot,.sgt.flat,.sgt.info{background:var(--plane);color:var(--mute)}
+.sig{list-style:none;padding:0;margin:8px 0}.sig li{margin:0 0 10px;font-size:14px;line-height:1.5}.sig .sgt{margin:0 0 2px}
+.mix{font-size:14px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--plane);line-height:1.5}
+.mix b{font-weight:700}
+ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
+.filters .wide{grid-column:1/-1}
 /* lock */
 #lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
 #lock form{max-width:360px;width:100%}
@@ -158,11 +169,12 @@ svg text{font-family:inherit}
 </style></head><body>
 <div id="lock" hidden><form id="kf"><h2>2027 정시 지원 분석</h2><p class="sub">받은 링크로 열면 바로 보입니다. 키만 받았다면 아래에 붙여 넣어 주세요.</p><input id="kin" autocomplete="off" placeholder="키 입력" aria-label="키"><button>열기</button><div id="err" role="alert"></div></form></div>
 <div id="app" hidden>
-<div class="top"><div class="w"><b>2027 정시</b><nav class="scroll" aria-label="바로가기"><a href="#gloss">용어</a><a href="#combo">추천 조합</a><a href="#adv">대학별 유불리</a><a href="#list">전체 학과</a><a href="#exam">수능 변화</a><a href="#info">기준·근거</a></nav></div></div>
+<div class="top"><div class="w"><b>2027 정시</b><nav class="scroll" aria-label="바로가기"><a href="#gloss">용어</a><a href="#combo">추천 조합</a><a href="#adv">대학별 유불리</a><a href="#list">전체 학과</a><a href="#exam">수능 변화</a><a href="#warn">주의사항</a><a href="#info">기준·근거</a></nav></div></div>
 <section class="band" id="combo"><div class="w">
  <small id="asof"></small>
  <h1 id="headline"></h1>
  <div class="me" id="me"></div>
+ <p class="note">예상 70%컷은 과거 공식 입결로 계산한 추정치이고, 최종 합격선이 아닙니다. 원서 접수 전에 모집요강·대학어디가와 모의지원 결과로 꼭 다시 확인하세요. <a href="#warn">주의사항 보기</a></p>
  <details class="gloss" id="gloss"><summary>입시 용어 안내 (상향·소신·적정·안정 뜻)</summary>
   <h4>지원 판정</h4>
   <dl class="kv">
@@ -171,10 +183,10 @@ svg text{font-family:inherit}
    <dt><span class="chip" style="--c:var(--소신)"><i></i>소신</span></dt><dd>합격선과 비슷해서 추가합격 막차를 노리는 지원. 붙을 수도 떨어질 수도 있는 구간. −5 ~ +3점.</dd>
    <dt><span class="chip" style="--c:var(--상향)"><i></i>상향</span></dt><dd>합격선보다 점수가 낮아 운이 따라야 하는 도전 지원. −5점 미만.</dd>
   </dl>
-  <p class="s">사설 예측(입시캐스트)보다 학생 점수가 낮으면 한 단계 낮춰 판정했습니다(재수 불가를 고려한 보수적 기준).</p>
+  <p class="s">사설 예측(입시캐스트)보다 학생 점수가 낮으면 한 단계 낮춰 판정했습니다(재수 불가를 고려한 보수적 기준). 가천대는 올해 산식이 바뀐 첫해라 +30점 이상일 때만 안정으로 봤습니다. 3개년 평균으로 본 판정이 더 낮으면 낮은 쪽을 따랐습니다.</p>
   <h4>입결·점수</h4>
   <dl class="kv">
-   <dt>70%컷</dt><dd>최종 등록자를 점수순으로 세웠을 때 위에서 70% 지점의 점수. 정시 합격선을 볼 때 가장 많이 쓰는 기준입니다.</dd>
+   <dt>70%컷</dt><dd>최종 등록자를 점수순으로 세웠을 때 위에서 70% 지점의 점수. 정시 합격선을 볼 때 가장 많이 쓰는 기준이지만 최종 합격선은 아닙니다. 마지막 추가합격자의 점수(최종 합격선)는 70%컷보다 낮습니다.</dd>
    <dt>50%컷</dt><dd>최종 등록자의 가운데(중앙) 점수. 70%컷보다 높습니다.</dd>
    <dt>최초합격</dt><dd>첫 합격자 발표에서 바로 붙는 것.</dd>
    <dt>추가합격</dt><dd>최초합격자가 다른 대학으로 빠지면서 예비 순번대로 추가로 붙는 것. 흔히 '추합'.</dd>
@@ -182,8 +194,14 @@ svg text{font-family:inherit}
    <dt>표준점수</dt><dd>그해 시험 난이도를 반영한 점수. 시험이 어려울수록 같은 실력이어도 높게 나옵니다.</dd>
    <dt>백분위</dt><dd>나보다 점수가 낮은 수험생 비율(0~100). 97이면 상위 약 3%.</dd>
    <dt>변환표준점수</dt><dd>탐구 과목 간 난이도 차이를 맞추려고 대학이 백분위를 다시 바꾼 점수. 대학마다 표가 다릅니다.</dd>
-   <dt>환산점수</dt><dd>대학별 반영비율·영어 점수·가산점을 적용해 계산한 최종 점수. 대학마다 만점이 달라 이 페이지는 1000점 기준으로 맞춰 비교합니다.</dd>
+   <dt>환산점수</dt><dd>대학별 반영비율·영어 점수·가산점을 적용해 계산한 최종 점수. 대학마다 만점과 점수 간격이 달라 같은 대학 안에서만 비교합니다. 이 페이지의 1000점 기준 차이는 눈금만 맞춘 값이라, 대학끼리 견줄 때는 '대학별 유불리'의 등가 백분위를 함께 보세요.</dd>
   </dl>
+  <h4>입결 변동 신호</h4>
+  <dl class="kv">
+   <dt><span class="sgt down">하락 가능</span></dt><dd>지난해 입결이 같은 대학 다른 학과보다 유독 올랐거나 모집인원이 늘어, 올해 합격선이 내려갈 수 있는 곳.</dd>
+   <dt><span class="sgt up">재상승 주의</span></dt><dd>지난해 입결이 유독 내렸거나 모집인원이 줄어, 올해 지원이 몰려 합격선이 다시 오를 수 있는 곳.</dd>
+  </dl>
+  <p class="s">신호는 과거 경향일 뿐 결과를 보장하지 않습니다. 판정(안정·적정·소신·상향)에는 반영하지 않고 따로 표시합니다.</p>
   <h4>모집</h4>
   <dl class="kv">
    <dt>가·나·다군</dt><dd>정시는 세 모집군에서 군마다 한 곳씩, 모두 세 곳까지 지원할 수 있습니다.</dd>
@@ -194,8 +212,9 @@ svg text{font-family:inherit}
  <div class="tabs" role="tablist" aria-label="대학 라인" id="gtabs"></div>
  <div class="seg" role="group" aria-label="지원 조합" id="seg"></div>
  <p class="desc" id="cdesc"></p>
+ <div class="mix" id="cmix"></div>
  <div class="picks" id="picks"></div>
- <p class="s" style="margin-top:12px">가·나·다군 각 1곳씩 지원합니다. 군마다 큰 카드가 대표 후보이고, 아래 회색 칸은 같은 성격의 다른 후보입니다(오른쪽 숫자는 1000점 기준 점수 차이). 카드를 누르면 3개년 입결과 판단 근거가 열립니다. 점수 차이는 대학마다 만점이 달라 1000점 기준으로 맞춘 값입니다.</p>
+ <p class="s" style="margin-top:12px">가·나·다군 각 1곳씩 지원합니다. 군마다 큰 카드가 대표 후보이고, 아래 회색 칸은 같은 성격의 다른 후보입니다(오른쪽 숫자는 1000점 기준 점수 차이). 카드를 누르면 3개년 입결과 판단 근거가 열립니다. 점수 차이는 대학마다 만점이 달라 1000점 기준으로 맞춘 값이라, 크기는 같은 대학 안에서만 비교하세요.</p>
 </div></section>
 <section class="band plane" id="adv" hidden><div class="w">
  <h2>대학별 유불리</h2>
@@ -204,12 +223,14 @@ svg text{font-family:inherit}
 </div></section>
 <section class="band" id="list"><div class="w">
  <h2>모든 모집단위 한눈에</h2>
- <p class="sub">학생 환산점수와 2027 예상 70%컷의 차이입니다. 대학마다 만점이 달라 1000점 기준으로 맞췄고, 막대가 가운데 선보다 오른쪽이면 학생 점수가 높습니다.</p>
+ <p class="sub">학생 환산점수와 2027 예상 70%컷의 차이입니다. 대학마다 만점이 달라 1000점 기준으로 맞췄고, 막대가 가운데 선보다 오른쪽이면 학생 점수가 높습니다. 1점의 무게가 대학마다 달라 차이의 크기는 같은 대학 안에서 비교하는 것이 정확합니다(아래에서 '대학별로 묶기' 선택).</p>
  <div class="filters">
   <select id="fg" aria-label="모집군"><option value="">모든 군</option><option value="가">가군</option><option value="나">나군</option><option value="다">다군</option></select>
   <select id="fj" aria-label="판정"><option value="">모든 판정</option><option>안정</option><option>적정</option><option>소신</option><option>상향</option></select>
   <select id="fu" aria-label="대학"><option value="">모든 대학</option></select>
   <select id="fp" aria-label="계열"><option value="">모든 계열</option><option value="1">경영·경제·상경</option><option value="2">미디어·언론홍보</option><option value="3">자유전공·광역</option><option value="4">사회과학·기타 문과</option></select>
+  <select id="fs" aria-label="입결 변동 신호"><option value="">모든 신호</option><option value="down">하락 가능 신호</option><option value="up">재상승 주의</option><option value="none">신호 없음</option></select>
+  <select id="fo" aria-label="묶는 기준"><option value="">판정별로 묶기</option><option value="u">대학별로 묶기</option></select>
  </div>
  <div class="legend" id="legend"></div>
  <div class="cnt" id="cnt"></div>
@@ -226,12 +247,51 @@ svg text{font-family:inherit}
   <li><b>표준점수÷최고점 비율</b>(숭실대·아주대·숙명여대): 합격선 점수가 오히려 올라갑니다.</li>
   <li><b>백분위 반영</b>(단국대·가천대): 척도는 같지만 영어 1등급이 크게 늘어 2등급이 상대적으로 불리해졌습니다.</li>
  </ul>
+ <h3 style="font-size:17px;margin:20px 0 4px">올해 합격선을 흔들 수 있는 요인</h3>
+ <ul class="l">
+  <li><b>영어 1등급 증가</b>: 1등급이 3.11%에서 9.76%로 늘어, 등급 간 감점이 큰 대학에서는 영어 2등급의 부담이 커집니다.</li>
+  <li><b>자연계 성향 수험생의 인문계 지원</b>: 수학에 강한 수험생이 인문계로 지원하면 수학 반영비율이 높은 상경계열 합격선이 오를 수 있습니다. 학생은 수학 백분위가 69라서 수학 비중이 낮은 산식이 유리합니다.</li>
+  <li><b>국어 고득점의 힘이 줄었습니다</b>: 국어 최고점이 147에서 139로 내려가 1등급 안 점수 차가 14점에서 9점으로 줄었습니다. 국어로 수학을 만회하는 폭이 지난해보다 작아, 학생처럼 국어가 강하고 수학이 약한 성적은 백분위를 쓰거나 수학 비중이 낮은 대학에서 더 유리합니다.</li>
+  <li><b>사탐 응시 집중</b>: 과목 간 표준점수 차이가 커져, 대학의 탐구 변환표준점수에 따라 유불리가 달라집니다. 학생은 사회·문화(백분위 93)와 생활과 윤리(76)의 차이가 커서, 탐구를 한 과목만 보거나 잘 본 과목에 비중을 더 주는 대학이 유리합니다.</li>
+  <li><b>안정 지원 쏠림</b>: 2028학년도 수능 개편 전 마지막 해라 안정 지원이 늘 수 있습니다. 지난해 입결이 낮고 모집인원이 많은 곳에 지원이 몰리면 합격선이 오히려 오릅니다.</li>
+  <li><b>모집군·모집인원 변화</b>: 모집군이 바뀌거나 인원이 크게 달라진 곳은 과거 입결을 그대로 믿기 어렵습니다.</li>
+ </ul>
+ <p class="s">수치는 평가원 채점 결과이고, 지원 흐름에 대한 내용은 사설 컨설팅 자료의 전망을 참고해 정리한 것으로 확정된 사실이 아닙니다.</p>
  <p class="s">그래서 지난해 점수를 그대로 비교하지 않고, 과거 공식 70%컷을 그해 수능 분포에서 같은 백분위로 바꾼 뒤 2027 분포·산식으로 다시 환산했습니다(2026 60% · 2025 25% · 2024 15% 가중). 2027 점수 눈금은 2025와 거의 같지만 지원자 수·졸업생 비율·사탐 선택 비율은 2026에 가까워 2026 중심을 기준으로 삼았습니다. 2025 중심으로 계산하면 판정이 달라지는 모집단위는 상세 화면에 따로 표시합니다.</p>
+</div></section>
+<section class="band" id="warn"><div class="w">
+ <h2>지원 전 주의사항</h2>
+ <p class="sub">이 페이지의 숫자를 원서에 그대로 쓰기 전에 확인할 것들입니다.</p>
+ <ol class="l">
+  <li><b>예상 70%컷은 추정치입니다.</b>과거 공식 70%컷을 올해 수능 분포와 산식으로 옮겨 계산한 값이라 실제 결과와 다를 수 있습니다.</li>
+  <li><b>70%컷은 최종 합격선이 아닙니다.</b>마지막 추가합격자의 점수는 70%컷보다 낮습니다. 대학이 최종 합격선을 공개하지 않아 이 페이지에는 없으니, 70%컷과 추가합격률·경쟁률을 함께 보세요.</li>
+  <li><b>환산점수는 같은 대학 안에서만 비교합니다.</b>대학마다 산식과 점수 간격이 달라 1000점 기준으로 맞춘 차이도 대학끼리는 무게가 다릅니다. 대학 간 비교는 '대학별 유불리'의 등가 백분위로 하세요.</li>
+  <li><b>모집인원은 수시 이월 반영 전입니다.</b>대학별 수시 이월 인원이 발표되면 인원이 달라집니다. 올해는 영어가 쉬워 수능 최저학력기준 충족자가 늘어 이월이 줄 수 있다는 전망이 있으니, '이월 시 모집' 학과(국민대 경영정보학부 인문 등)는 열리지 않을 수 있다고 보고 준비하세요.</li>
+  <li><b>입결 변동 신호는 가능성일 뿐입니다.</b>지난해 급등한 학과가 다음 해 내려가는 경우가 더 많다는 정도이지 보장이 아닙니다. 해마다 전체 합격선이 함께 움직이는 폭이 개별 신호보다 클 수 있습니다.</li>
+  <li><b>이 페이지에 없는 정보가 있습니다.</b>모의지원에서의 학생 등수, 실제 지원자 점수 분포, 허수를 뺀 경쟁률, 마감 직전 경쟁률은 여기서 볼 수 없습니다. 접수 직전에 모의지원 서비스 두 곳 이상으로 교차 확인하고, 두 곳의 결론이 갈리는 학과는 변동이 큰 곳으로 보세요.</li>
+  <li><b>실시간 경쟁률이 낮다고 고르지 않습니다.</b>마감 직전까지 낮던 학과에 지원이 한꺼번에 몰리는 일이 흔합니다. 마감 몇 시간 전 경쟁률은 참고만 하세요.</li>
+  <li><b>동점자 처리 기준을 확인합니다.</b>올해는 국어·영어·일부 탐구에서 같은 점수대에 수험생이 몰려 있습니다. 지원할 대학의 동점자 처리 기준(어느 영역을 먼저 보는지)을 모집요강에서 확인하세요.</li>
+  <li><b>안정 카드를 먼저 정합니다.</b>재수가 어려우므로 세 장 중 한 장은 변수가 적고 여유가 충분한 곳으로 두세요. 하락 신호를 보고 넣는 상향·소신 지원은 많아야 한두 장입니다.</li>
+  <li><b>안정 카드도 오를 수 있습니다.</b>올해는 안정 지원이 몰릴 수 있는 해입니다. '재상승 주의'가 붙은 안정·적정 학과는 점수 여유를 그대로 믿지 마세요.</li>
+  <li><b>최종 기준은 공식 자료입니다.</b>원서 접수 전에 해당 대학 2027학년도 모집요강과 대학어디가(adiga.kr)를 직접 확인하세요.</li>
+ </ol>
+ <details><summary>접수 직전 모의지원에서 확인할 순서</summary>
+  <ol class="l">
+   <li><b>후보는 군마다 두세 곳.</b>1안만 정하지 말고 이 페이지의 군별 후보를 2안, 3안으로 들고 가서 표본을 보고 고릅니다.</li>
+   <li><b>칸수보다 등수.</b>모의지원자 중 학생 등수를 '최초합격 + 추가합격 예상 인원'으로 나눕니다. 60% 안쪽이면 안정, 60~90%면 적정, 90~120%면 소신, 그보다 뒤면 상향으로 봅니다.</li>
+   <li><b>최근 3개년 적중률.</b>그 학과에서 예측이 얼마나 맞았는지 함께 봅니다. 적중률이 낮은 학과는 위 비율의 오차도 큽니다.</li>
+   <li><b>과대평가된 곳 찾기.</b>모집인원에 비해 최초합격 예상 인원이 적게 잡혀 있거나, 과거 경쟁률보다 예상 경쟁률이 유독 높게 잡힌 곳은 합격선이 높게 예측된 것일 수 있습니다.</li>
+   <li><b>점수 분포의 낙차.</b>합격 예상 구간 바로 아래에서 지원자 점수가 뚝 떨어지는 학과는 추가합격이 돌 때 합격선이 크게 내려갈 수 있습니다.</li>
+   <li><b>두 서비스가 엇갈리는 곳.</b>한쪽은 합격, 다른 쪽은 불합격으로 보는 학과는 지원자가 갈려 변동이 큽니다. 상향 카드 후보로만 쓰고 안정 카드로는 쓰지 않습니다.</li>
+   <li><b>모의지원 순위는 수능 직후와 접수 직전이 다릅니다.</b>마지막 갱신 뒤의 표본으로 다시 봅니다.</li>
+  </ol>
+ </details>
+ <p class="s">위 항목은 사용자가 구매한 정시 컨설팅 가이드를 참고해 이 페이지에 맞게 정리했습니다.</p>
 </div></section>
 <section class="band" id="info"><div class="w">
  <h2>판정 기준과 근거</h2>
  <div class="rule" id="rule"></div>
- <p class="s">사설 예측(입시캐스트)보다 학생 점수가 낮으면 한 단계 낮춰 판정했습니다. 재수가 어려운 상황을 반영한 보수적 기준입니다. 합격 확률(%)은 공식 근거가 없어 제시하지 않습니다.</p>
+ <p class="s">사설 예측(입시캐스트)보다 학생 점수가 낮으면 한 단계 낮춰 판정했습니다. 재수가 어려운 상황을 반영한 보수적 기준입니다. 가천대는 산식 변경 첫해라 +30점 이상만 안정, +10~+30점은 적정입니다. 3개년 평균으로 본 판정이 더 낮으면 낮은 쪽을 따랐습니다. 합격 확률(%)은 공식 근거가 없어 제시하지 않습니다.</p>
  <details><summary id="sumt">분석 요약</summary><ul class="l" id="sum"></ul></details>
  <details><summary>자료의 한계</summary><ul class="l" id="lim"></ul></details>
  <details><summary>출처</summary><ul class="l" id="srcs"></ul></details>
@@ -248,6 +308,8 @@ const $=id=>document.getElementById(id);
 const sg=v=>v==null?'–':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
 const fx=v=>v==null?'–':(+v).toLocaleString('ko-KR',{maximumFractionDigits:2});
 const chip=j=>`<span class="chip" style="--c:var(--${esc(j)})"><i></i>${esc(j)}</span>`;
+const SG={up:'재상승 주의',down:'하락 가능 신호'};
+const sgt=r=>r&&r.sg?`<span class="sgt ${r.sg}">${SG[r.sg]}</span>`:'';
 const nTxt=n=>n==='이월'?'이월 시 모집':n==='미확인'?'인원 미확인':esc(n)+'명';
 const P=d=>Math.max(1,Math.min(99,d+40)); // 차이 −40…+60점 → 막대 0…100%
 let D,cur=1,gi=0;
@@ -287,7 +349,7 @@ function init(){
  group();
  const us=[...new Set(D.rows.map(r=>r.u))];
  $('fu').innerHTML+=['주요 대학','그 외 수도권'].map((t,k)=>`<optgroup label="${t}">${us.filter(u=>D.rows.find(r=>r.u===u).tier===(k?'보조':'주요')).map(u=>`<option>${esc(u)}</option>`).join('')}</optgroup>`).join('');
- ['fg','fj','fu','fp'].forEach(id=>$(id).onchange=list);
+ ['fg','fj','fu','fp','fs','fo'].forEach(id=>$(id).onchange=list);
  $('legend').innerHTML=J.map(j=>chip(j)+`<span>${ST[j]}</span>`).join(' ');
  list();advs();
  $('et').innerHTML=`<tr><th>항목</th>${D.exam.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`+D.exam.rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i&&i===r.length-1?'<b>'+esc(v??'–')+'</b>':esc(v??'–')}</td>`).join('')}</tr>`).join('');
@@ -322,34 +384,45 @@ function combo(){
  $('headline').textContent=(D.groups.length>1&&gi>0?D.groups[gi].name+'에서는 ':'')+`${rec.name} 조합을 추천합니다`;
  $('cdesc').textContent=c.desc;
  const gs=[...new Set(c.picks.map(p=>p.g))];
+ {const top=gs.map(g=>c.picks.find(p=>p.g===g)),js=top.map(p=>p.j||(D.rows[p.id]||{}).j),nA=js.filter(j=>j==='안정').length;
+  const alt=c.picks.filter(p=>!top.includes(p)&&(p.j||(D.rows[p.id]||{}).j)==='안정');
+  const ups=top.filter(p=>(D.rows[p.id]||{}).sg==='up');
+  $('cmix').innerHTML=`<b>대표 ${top.length}장: ${top.map((p,i)=>esc(p.g)+'군 '+esc(js[i])).join(' · ')}</b><br>`+
+   (nA?`안정 카드가 ${nA}장 들어 있습니다.`:`안정 카드가 없습니다. 재수가 어렵다면 한 장은 안정으로 두는 편이 안전합니다.${alt.length?` 이 조합의 안정 후보: ${alt.slice(0,3).map(p=>esc(p.g)+'군 '+esc(p.u)+' '+esc(p.m)).join(', ')}.`:' 합격 우선형 조합을 함께 보세요.'}`)+
+   (()=>{const big=top.filter((p,i)=>js[i]==='적정'&&(D.rows[p.id]||{}).d1>=20);return !nA&&big.length?` 다만 ${big.map(p=>esc(p.u)+' '+esc(p.m)).join(', ')}은 점수 여유가 ${big.map(p=>sg(D.rows[p.id].d1)).join(', ')}점으로 크고, 산식 변경 첫해라 적정으로 낮춰 잡은 카드입니다.`:''})()+
+   (()=>{const us=top.map(p=>p.u),du=[...new Set(us.filter((u,i)=>us.indexOf(u)!==i))];return du.length?` 대표 카드 ${us.filter(u=>u===du[0]).length}장이 모두 ${esc(du[0])}라서, 이 대학 합격선이 오르면 함께 흔들립니다.`:''})()+
+   (ups.length?` 대표 카드 중 ${ups.map(p=>esc(p.u)+' '+esc(p.m)).join(', ')}에는 재상승 주의 신호가 있습니다.`:'')}
  $('picks').innerHTML=gs.map(g=>{const ps=c.picks.filter(p=>p.g===g),p=ps[0],r=D.rows[p.id]||{};
   return `<div class="gblk"><button type="button" class="pick${c.rec?' rec':''}" ${p.id!=null?`data-id="${p.id}"`:''}>
   <div class="gun">${esc(p.g)}<small>군</small></div>
-  <div><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="pm">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div></div>${chip(p.j)}</div>
+  <div><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="pm">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}</div>${chip(p.j)}</div>
   ${r.id!=null?gauge(r):''}<div class="why">${esc(p.why)}</div></div></button>
   ${ps.length>1?`<div class="alts"><div class="altt">${esc(g)}군 다른 후보 ${ps.length-1}곳</div>${ps.slice(1).map(alt).join('')}</div>`:''}</div>`}).join('');
 }
 function alt(p){const r=D.rows[p.id]||{};
- return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${p.why?`<div class="aw">${esc(p.why)}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
+ return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${p.why?`<div class="aw">${esc(p.why)}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
 function list(){
- const g=$('fg').value,j=$('fj').value,u=$('fu').value,pp=$('fp').value;
- const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!u||r.u===u)&&(!pp||String(r.pr)===pp)).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
+ const g=$('fg').value,j=$('fj').value,u=$('fu').value,pp=$('fp').value,fs=$('fs').value,fo=$('fo').value;
+ const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!u||r.u===u)&&(!pp||String(r.pr)===pp)&&(!fs||(fs==='none'?!r.sg:r.sg===fs))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
  $('cnt').textContent=`${rs.length}개 모집단위 · 점수 여유가 큰 순`;
+ if(fo==='u'){$('cnt').textContent=`${rs.length}개 모집단위 · 대학별, 점수 여유가 큰 순`;
+  $('rows').innerHTML=[...new Set(D.rows.map(r=>r.u))].map(uu=>{const x=rs.filter(r=>r.u===uu);if(!x.length)return'';
+   return `<div class="grp">${esc(uu)}<small>${x.length}개 · ${J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ')}</small></div>`+x.map(r=>item(r,1)).join('')}).join('');return}
  $('rows').innerHTML=J.map(jj=>{const x=rs.filter(r=>r.j===jj);if(!x.length)return'';
-  return `<div class="grp">${chip(jj)}<small>${ST[jj]} · ${x.length}개</small></div>`+x.map(item).join('')}).join('');
+  return `<div class="grp">${chip(jj)}<small>${ST[jj]} · ${x.length}개</small></div>`+x.map(r=>item(r)).join('')}).join('');
 }
 function addTxt(r){return r.addavg==null?'미확인':`평균 ${Math.round(r.addavg)}%`+(r.adds&&r.adds.length?` (${r.adds.filter(a=>a.rate!=null).length}개년)`:'')}
-function item(r){
+function item(r,byU){
  const d=r.d1;let bar='<b style="right:0;font-size:12px;font-weight:500;color:var(--mute);background:var(--bg);padding-left:4px">산출 불가</b>';
  if(d!=null){const z=40,e=P(d),l=Math.min(z,e),w=Math.abs(e-z)||1;
   bar=`<i style="--c:var(--${esc(r.j)});left:${l}%;width:${w}%"></i><b style="${d>=0?'left:0':'right:0'}">${sg(d)}</b>`}
- return `<button type="button" class="item" data-id="${r.id}"><div><div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}${r.tier==='보조'?'<span class="tag">그 외 수도권</span>':''}${r.carry?'<span class="tag">이월 시 모집</span>':''}</div><div class="pm">${esc(r.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div></div><div class="bar" aria-label="점수 차이 ${sg(d)}">${bar}</div></button>`}
+ return `<button type="button" class="item" data-id="${r.id}"><div><div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}${r.tier==='보조'?'<span class="tag">그 외 수도권</span>':''}${r.carry?'<span class="tag">이월 시 모집</span>':''}</div><div class="pm">${esc(r.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${byU?chip(r.j)+' ':''}${sgt(r)}</div><div class="bar" aria-label="점수 차이 ${sg(d)}">${bar}</div></button>`}
 function open(id){
  const r=D.rows[id];if(!r)return;
  $('sht').innerHTML=`<div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}</div><div class="pm">${esc(r.m)}</div><div style="margin-top:4px">${chip(r.j)} <span class="s">${esc(r.st||ST[r.j])}${r.j0&&r.j0!==r.j?` (공식 입결 기준 ${esc(r.j0)}에서 조정)`:''}</span></div>`;
  const ys=r.years.filter(y=>y.c70!=null||y.comp!=null||y.fill!=null||y.ref!=null||(y.y===2024&&r.no24));
  const has27=r.years.some(y=>y.c27);
- $('sbody').innerHTML=`<div class="big"><div><span>학생 환산점수</span><b>${fx(r.s)}</b></div><div><span>2027 예상 70%컷</span><b>${r.p==null?'산출 불가':fx(r.p)}</b>${r.lo!=null&&r.lo!==r.hi?`<span>${fx(r.lo)}~${fx(r.hi)}</span>`:''}</div><div><span>차이(1000점 기준)</span><b>${sg(r.d1)}</b>${r.df!=null&&sg(r.df)!==sg(r.d1)?`<span>원점수 ${sg(r.df)}</span>`:''}</div></div>
+ $('sbody').innerHTML=`<div class="big"><div><span>학생 환산점수</span><b>${fx(r.s)}</b></div><div><span>2027 예상 70%컷(추정)</span><b>${r.p==null?'산출 불가':fx(r.p)}</b>${r.lo!=null&&r.lo!==r.hi?`<span>${fx(r.lo)}~${fx(r.hi)}</span>`:''}</div><div><span>차이(1000점 기준)</span><b>${sg(r.d1)}</b>${r.df!=null&&sg(r.df)!==sg(r.d1)?`<span>원점수 ${sg(r.df)}</span>`:''}</div></div>
  <div class="addbox"><span>추가합격률 (연도 모집 / 추가합격)</span><b>${r.addavg==null?'미확인':'평균 '+Math.round(r.addavg)+'%'}</b><div>${(r.adds||[]).slice().sort((a,b)=>a.y-b.y).map(a=>`<span>${esc(a.y)} ${a.n!=null?esc(a.n)+' / ':''}${a.add!=null?esc(a.add)+'명':'미확인'}${a.rate!=null?' · '+esc(a.rate)+'%':''}</span>`).join('')}</div></div>
  <p class="s">${esc(r.scale)}${r.lo!=null&&r.lo!==r.hi?(r.rl?` · 예상 70%컷 범위는 ${esc(r.rl)}`:' · 예상 70%컷 범위는 영어 2등급~1등급 합격자 가정'):''}</p>
  ${gauge(r,true)}
@@ -361,7 +434,10 @@ function open(id){
  <p class="s">모집 / 추가합격 = 모집인원 / 추가합격 인원, %는 추가합격률(추가합격 ÷ 모집).${ys.filter(y=>y.note).map(y=>' '+esc(y.note)).join('')}</p>`:''}
  ${has27?`<h3>2027 기준 환산 70%컷 추이</h3><p class="s">위 표의 오른쪽 열(2027 기준 환산)을 그린 것입니다. 가로 점선은 학생 점수입니다.</p><svg id="trend" role="img" aria-label="2027 기준 환산 70%컷 추이"></svg>`:`<p class="s">${r.years.some(y=>y.c70!=null)?'연도별 산식이 달라 2027 기준으로 다시 환산하지 못했습니다. 당시 공식 70%컷만 참고하세요.':'공개된 공식 점수 입결이 없습니다.'}</p>`}
  ${r.jB&&r.jB!==r.j?`<h3>2025 중심으로 보면</h3><p>2025 입결에 가중치를 더 주면(2025 50% · 2026 35% · 2024 15%) 예상 70%컷 ${fx(r.pB)}, 차이 ${sg(r.dB)}점(1000점 기준)으로 ${chip(r.jB)} 판정입니다. 2026 지원자 구성이 2027과 더 비슷해 기준 판정은 2026 중심을 유지했습니다.</p>`:''}
+ ${r.jM&&r.jM!==r.j0?`<h3>3개년 평균으로 보면</h3><p>기준 예상 70%컷은 2026 입결에 60% 가중을 둡니다. 오른 해 다음에는 내리고 내린 해 다음에는 오르는 경우가 잦다는 점을 감안해 ${r.nM}개년을 똑같이 평균하면 예상 70%컷 ${fx(r.pM)}, 차이 ${sg(r.dM)}점(1000점 기준)으로 ${chip(r.jM)} 구간입니다(공식 입결 기준 판정은 ${esc(r.j0)}). 사설 예측 조정은 넣지 않은 값이라 참고용입니다.</p>`:''}
+ ${r.carry?`<h3>이월 시 모집</h3><p>수시 이월 인원이 생겨야 정시에서 뽑는 모집단위입니다. 올해는 영어가 쉬워 수능 최저학력기준을 채운 수시 지원자가 늘어 이월 인원이 줄 수 있다는 전망이 있어, 열리지 않을 가능성을 염두에 두고 같은 군의 다른 후보를 함께 준비하세요.</p>`:''}
  ${r.majors?`<h3>입학 후 전공 선택</h3><dl class="kv">${[['진입 가능 학과','가능'],['경영·경제 진입','상경'],['제한','제한'],['출처','출처']].filter(x=>r.majors[x[1]]).map(x=>`<dt>${x[0]}</dt><dd>${esc(r.majors[x[1]])}</dd>`).join('')}</dl>`:''}
+ ${r.sig&&r.sig.length||r.ext?`<h3>입결 변동 신호</h3>${r.sig&&r.sig.length?`<ul class="sig">${r.sig.map(x=>`<li><span class="sgt ${esc(x[0])}">${esc(x[0]==='up'?'재상승 주의 · ':x[0]==='down'?'하락 가능 · ':'')}${esc(x[1])}</span><br>${esc(x[2])}</li>`).join('')}</ul>`:''}${r.ext?'<p class="s">사설 컨설팅 자료(2026년 12월)에서 올해 합격선이 내려갈 수 있는 후보 예시로 거론된 모집단위입니다. 참고용이며 결과를 보장하지 않습니다.</p>':''}<p class="s">신호는 공식 입결의 2025→2026 변화를 같은 대학 다른 모집단위와 견줘 계산한 과거 경향입니다. 판정에는 반영하지 않았고, 접수 직전 모의지원과 실시간 경쟁률로 확인해야 합니다.</p>`:''}
  <h3>판단 근거</h3><p>${esc(r.basis)}</p>${r.note?`<p class="s">${esc(r.note)}</p>`:''}
  <h3>사설 예측과 교차검증</h3><p>${esc(r.x)}</p>
  <h3>산출 방법</h3><p class="s">${esc(r.method)}</p>`;
