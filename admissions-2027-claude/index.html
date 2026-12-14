@@ -46,7 +46,7 @@ small,.s{font-size:13px;color:var(--mute)}
 .seg button em{font-style:normal;font-size:11px;background:var(--hi);color:var(--hiInk);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:2px}
 .desc{font-size:15px;color:var(--mute);margin:0 0 12px}
 /* pick cards */
-.picks{display:grid;gap:10px}
+.picks{display:grid;gap:14px}
 .pick{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;cursor:pointer}
 .pick:hover{border-color:var(--ink)}
 .gun{width:48px;height:48px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:800;line-height:1}
@@ -54,6 +54,13 @@ small,.s{font-size:13px;color:var(--mute)}
 .rec .gun{background:var(--hi);color:var(--hiInk)}
 .pu{font-size:13px;color:var(--mute)}
 .pm{font-size:18px;font-weight:700;line-height:1.3}
+.gblk{display:grid;gap:0}
+.alts{margin:-6px 10px 0;padding:14px 12px 6px;background:var(--plane);border-radius:0 0 14px 14px}
+.altt{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.alt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:0;border-radius:10px;padding:10px 12px;margin:0 0 6px;cursor:pointer;min-height:52px}
+.alt:hover{outline:1px solid var(--ink)}
+.am{font-size:15px;font-weight:700;line-height:1.3}.aw{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.45}
+.ar{display:grid;justify-items:end;gap:2px}.ar b{font-size:15px;font-variant-numeric:tabular-nums}
 .why{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.5}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;white-space:nowrap}
 .chip i{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
@@ -135,7 +142,7 @@ svg text{font-family:inherit}
  <div class="seg" role="group" aria-label="지원 조합" id="seg"></div>
  <p class="desc" id="cdesc"></p>
  <div class="picks" id="picks"></div>
- <p class="s" style="margin-top:12px">가·나·다군 각 1곳씩 지원합니다. 카드를 누르면 3개년 입결과 판단 근거가 열립니다. 점수 차이는 대학마다 만점이 달라 1000점 기준으로 맞춘 값입니다.</p>
+ <p class="s" style="margin-top:12px">가·나·다군 각 1곳씩 지원합니다. 군마다 큰 카드가 대표 후보이고, 아래 회색 칸은 같은 성격의 다른 후보입니다(오른쪽 숫자는 1000점 기준 점수 차이). 카드를 누르면 3개년 입결과 판단 근거가 열립니다. 점수 차이는 대학마다 만점이 달라 1000점 기준으로 맞춘 값입니다.</p>
 </div></section>
 <section class="band plane" id="list"><div class="w">
  <h2>모든 모집단위 한눈에</h2>
@@ -245,11 +252,16 @@ function combo(){
  const rec=cs.find(x=>x.rec)||c;
  $('headline').textContent=(D.groups.length>1&&gi>0?D.groups[gi].name+'에서는 ':'')+`${rec.name} 조합을 추천합니다`;
  $('cdesc').textContent=c.desc;
- $('picks').innerHTML=c.picks.map(p=>{const r=D.rows[p.id]||{};return `<button type="button" class="pick${c.rec?' rec':''}" ${p.id!=null?`data-id="${p.id}"`:''}>
+ const gs=[...new Set(c.picks.map(p=>p.g))];
+ $('picks').innerHTML=gs.map(g=>{const ps=c.picks.filter(p=>p.g===g),p=ps[0],r=D.rows[p.id]||{};
+  return `<div class="gblk"><button type="button" class="pick${c.rec?' rec':''}" ${p.id!=null?`data-id="${p.id}"`:''}>
   <div class="gun">${esc(p.g)}<small>군</small></div>
   <div><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="pm">${esc(p.m)}</div></div>${chip(p.j)}</div>
-  ${r.id!=null?gauge(r):''}<div class="why">${esc(p.why)}</div></div></button>`}).join('');
+  ${r.id!=null?gauge(r):''}<div class="why">${esc(p.why)}</div></div></button>
+  ${ps.length>1?`<div class="alts"><div class="altt">${esc(g)}군 다른 후보 ${ps.length-1}곳</div>${ps.slice(1).map(alt).join('')}</div>`:''}</div>`}).join('');
 }
+function alt(p){const r=D.rows[p.id]||{};
+ return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div>${p.why?`<div class="aw">${esc(p.why)}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
 function list(){
  const g=$('fg').value,j=$('fj').value,u=$('fu').value;
  const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!u||r.u===u)).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
