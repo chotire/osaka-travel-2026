@@ -167,6 +167,12 @@ svg text{font-family:inherit}
 .mix b{font-weight:700}
 ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
 .filters .wide{grid-column:1/-1}
+#fub{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}#fub.on{border-color:var(--ink);font-weight:700}#fub span:last-child{font-size:11px;color:var(--mute)}
+#fup{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px}#fup[hidden]{display:none}
+#fup .fuh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}#fup .fuh div{display:flex;gap:6px}
+#fup .fuh button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:14px;cursor:pointer}#fup .fuh button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+#fup h4{font-size:13px;color:var(--mute);font-weight:600;margin:10px 0 6px}
+#fup .fuc{display:flex;flex-wrap:wrap;gap:6px}#fup .fuc button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;cursor:pointer}#fup .fuc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 /* lock */
 #lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
 #lock form{max-width:360px;width:100%}
@@ -237,10 +243,11 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
  <div class="filters">
   <select id="fg" aria-label="모집군"><option value="">모든 군</option><option value="가">가군</option><option value="나">나군</option><option value="다">다군</option></select>
   <select id="fj" aria-label="판정"><option value="">모든 판정</option><option>안정</option><option>적정</option><option>소신</option><option>상향</option></select>
-  <select id="fu" aria-label="대학"><option value="">모든 대학</option></select>
+  <button type="button" id="fub" aria-expanded="false" aria-controls="fup"><span id="fut">모든 대학</span><span>▼</span></button>
   <select id="fp" aria-label="계열"><option value="">모든 계열</option><option value="1">경영·경제·상경</option><option value="2">미디어·언론홍보</option><option value="3">자유전공·광역</option><option value="4">사회과학·기타 문과</option></select>
   <select id="fs" aria-label="입결 변동 신호"><option value="">모든 신호</option><option value="down">하락 가능 신호</option><option value="up">재상승 주의</option><option value="none">신호 없음</option></select>
   <select id="fk" aria-label="70%컷 공개 여부"><option value="">70%컷 공개 여부 전체</option><option value="all">3개년 모두 공개</option><option value="26">2026 공개</option><option value="x26">2026 대용값·백분위만</option><option value="one">공개가 1개년뿐</option></select>
+  <div id="fup" hidden><div class="fuh"><span id="fun">대학을 여러 곳 고를 수 있습니다</span><div><button type="button" id="fuc">전체 해제</button><button type="button" id="fux" class="ok">닫기</button></div></div><div id="ful"></div></div>
   <select id="fo" aria-label="묶는 기준"><option value="">판정별로 묶기</option><option value="u">대학별로 묶기</option></select>
  </div>
  <div class="legend" id="legend"></div>
@@ -394,8 +401,12 @@ function init(){
  $('seg').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;combo()}};
  group();
  const us=[...new Set(D.rows.map(r=>r.u))];
- $('fu').innerHTML+=['주요 대학','그 외 수도권'].map((t,k)=>`<optgroup label="${t}">${us.filter(u=>D.rows.find(r=>r.u===u).tier===(k?'보조':'주요')).map(u=>`<option>${esc(u)}</option>`).join('')}</optgroup>`).join('');
- ['fg','fj','fu','fp','fs','fk','fo'].forEach(id=>$(id).onchange=list);
+ $('ful').innerHTML=['주요 대학','그 외 수도권'].map((t,k)=>`<h4>${t}</h4><div class="fuc">${us.filter(u=>D.rows.find(r=>r.u===u).tier===(k?'보조':'주요')).map(u=>`<button type="button" data-u="${esc(u)}" aria-pressed="false">${esc(u)}</button>`).join('')}</div>`).join('');
+ $('fub').onclick=()=>{const p=$('fup');p.hidden=!p.hidden;$('fub').setAttribute('aria-expanded',String(!p.hidden))};
+ $('fux').onclick=()=>{$('fup').hidden=true;$('fub').setAttribute('aria-expanded','false')};
+ $('fuc').onclick=()=>{FU.clear();fuSync();list()};
+ $('ful').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;FU.has(u)?FU.delete(u):FU.add(u);fuSync();list()};
+ ['fg','fj','fp','fs','fk','fo'].forEach(id=>$(id).onchange=list);
  $('legend').innerHTML=J.map(j=>chip(j)+`<span>${ST[j]}</span>`).join(' ');
  list();advs();
  $('et').innerHTML=`<tr><th>항목</th>${D.exam.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`+D.exam.rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i&&i===r.length-1?'<b>'+esc(v??'–')+'</b>':esc(v??'–')}</td>`).join('')}</tr>`).join('');
@@ -447,9 +458,11 @@ function combo(){
 }
 function alt(p){const r=D.rows[p.id]||{};
  return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${p.why?`<div class="aw">${esc(p.why)}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
+const FU=new Set();
+function fuSync(){const n=FU.size;$('fut').textContent=n?(n===1?[...FU][0]:`대학 ${n}곳 선택`):'모든 대학';$('fub').classList.toggle('on',n>0);$('fun').textContent=n?`${n}곳 선택됨`:'대학을 여러 곳 고를 수 있습니다';$('fuc').disabled=!n;document.querySelectorAll('#ful [data-u]').forEach(b=>b.setAttribute('aria-pressed',String(FU.has(b.dataset.u))))}
 function list(){
- const g=$('fg').value,j=$('fj').value,u=$('fu').value,pp=$('fp').value,fs=$('fs').value,fk=$('fk').value,fo=$('fo').value;
- const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!u||r.u===u)&&(!pp||String(r.pr)===pp)&&(!fs||(fs==='none'?!r.sg:r.sg===fs))&&(!fk||pkf(r,fk))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
+ const g=$('fg').value,j=$('fj').value,pp=$('fp').value,fs=$('fs').value,fk=$('fk').value,fo=$('fo').value;
+ const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!FU.size||FU.has(r.u))&&(!pp||String(r.pr)===pp)&&(!fs||(fs==='none'?!r.sg:r.sg===fs))&&(!fk||pkf(r,fk))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
  $('cnt').textContent=`${rs.length}개 모집단위 · 점수 여유가 큰 순`;
  if(fo==='u'){$('cnt').textContent=`${rs.length}개 모집단위 · 대학별, 점수 여유가 큰 순`;
   $('rows').innerHTML=[...new Set(D.rows.map(r=>r.u))].map(uu=>{const x=rs.filter(r=>r.u===uu);if(!x.length)return'';
@@ -468,7 +481,7 @@ function pkt(r){const y=r.years.find(y=>y.y===2026)||{},n=pkn(r);
 function pubT(){
  const c=(p,y)=>{const v=p.y[y],x=[['pct','백분위만'],['ref','참고만'],['sub','대용값'],['none','없음']].filter(a=>v[a[0]]).map(a=>`<span class="pk ${a[0]}">${a[1]} ${v[a[0]]}</span>`).join('');return `<td><b>${v.pub}</b> / ${p.n}${x?'<br>'+x:''}</td>`};
  $('pubt').innerHTML='<tr><th>대학</th><th>2024</th><th>2025</th><th>2026</th></tr>'+D.pub.map(p=>`<tr><td><button type="button" class="lk" data-u="${esc(p.u)}">${esc(p.u)}</button></td>${c(p,2024)}${c(p,2025)}${c(p,2026)}</tr>`).join('');
- $('pubt').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;$('fu').value=b.dataset.u;$('fo').value='';list();$('list').scrollIntoView()};
+ $('pubt').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;FU.clear();FU.add(b.dataset.u);fuSync();$('fo').value='';list();$('list').scrollIntoView()};
 }
 function addTxt(r){return r.addavg==null?'미확인':`평균 ${Math.round(r.addavg)}%`+(r.adds&&r.adds.length?` (${r.adds.filter(a=>a.rate!=null).length}개년)`:'')}
 function item(r,byU){
