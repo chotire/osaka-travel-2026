@@ -129,7 +129,7 @@ ul.b{padding-left:18px;margin:6px 0;font-size:14px;line-height:1.5}ul.b li{margi
 details.sec{border-top:1px solid var(--line);margin:14px 0 0}details.sec>summary{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:700;cursor:pointer}details.sec>summary small{font-weight:400;margin-left:8px}
 details.more{margin:4px 0 0}details.more>summary{min-height:40px;display:flex;align-items:center;font-size:13px;color:var(--mute);cursor:pointer}
 .sgk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:13px;margin:4px 0 2px;font-variant-numeric:tabular-nums}.sgk dt{color:var(--mute)}.sgk dd{margin:0}
-.alt td,.alt th{text-align:center}.alt td:first-child,.alt th:first-child{text-align:left}
+.asm{width:100%}.asm td,.asm th{text-align:center}.asm td:first-child,.asm th:first-child{text-align:left}
 ol.st{padding-left:20px;margin:4px 0 10px;font-size:13px;line-height:1.5;color:var(--mute)}ol.st li{margin:2px 0}
 ul.l{padding-left:18px;margin:8px 0}ul.l li{margin:6px 0}
 details{border-top:1px solid var(--line);padding:4px 0}
@@ -538,7 +538,7 @@ function open(id){
  ${ys.some(y=>y.c27)?howSec(r):''}
  ${has27?`<h3>2027 기준 환산 70%컷 추이</h3><p class="s">위 표 오른쪽 열의 그래프 · 가로 점선은 학생 점수</p><svg id="trend" role="img" aria-label="2027 기준 환산 70%컷 추이"></svg>${r.years.some(y=>y.c27&&y.c27[0]!==y.c27[1])?bl(['점: 2027 기준 70%컷','막대: 영어 1~2등급 가정 범위','막대 아래 끝은 최저 합격점 아님(미공개)'],'s'):''}`:`<p class="s">${r.years.some(y=>y.c70!=null)?'연도별 산식이 달라 2027 기준으로 다시 환산하지 못했습니다. 당시 공식 70%컷만 참고하세요.':'공개된 공식 점수 입결이 없습니다.'}</p>`}
 
- ${(r.jB&&r.jB!==r.j)||(r.jM&&r.jM!==r.j0)?`<h3>다른 가정으로 보면</h3><div class="tw"><table class="yt alt"><tr><th>가정</th><th>예상 70%컷</th><th>차이</th><th>판정</th></tr>
+ ${(r.jB&&r.jB!==r.j)||(r.jM&&r.jM!==r.j0)?`<h3>다른 가정으로 보면</h3><div class="tw"><table class="yt asm"><tr><th>가정</th><th>예상 70%컷</th><th>차이</th><th>판정</th></tr>
  <tr><td>기준<br><small>2026 60%</small></td><td>${fx(r.p)}</td><td>${sg(r.d1)}</td><td>${chip(r.j)}</td></tr>
  ${r.jB&&r.jB!==r.j?`<tr><td>2025 중심<br><small>2025 50%</small></td><td>${fx(r.pB)}</td><td>${sg(r.dB)}</td><td>${chip(r.jB)}</td></tr>`:''}
  ${r.jM&&r.jM!==r.j0?`<tr><td>${r.nM}개년 평균<br><small>똑같이 평균</small></td><td>${fx(r.pM)}</td><td>${sg(r.dM)}</td><td>${chip(r.jM)}</td></tr>`:''}</table></div>
