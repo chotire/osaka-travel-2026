@@ -536,7 +536,7 @@ function open(id){
  ${r.lab?`<p class="s">당시 공식 값은 ${esc(r.lab)}입니다(환산점수와 단위가 다름).</p>`:''}
  ${bl(['모집 / 추가합격 = 모집인원 / 추가합격 인원, %는 추가합격률'].concat(ys.filter(y=>y.note).flatMap(y=>sents(y.note).map(z=>y.y+': '+z))),'s')}`:''}
  ${ys.some(y=>y.c27)?howSec(r):''}
- ${has27?`<h3>2027 기준 환산 70%컷 추이</h3><p class="s">위 표 오른쪽 열의 그래프 · 가로 점선은 학생 점수</p><svg id="trend" role="img" aria-label="2027 기준 환산 70%컷 추이"></svg>`:`<p class="s">${r.years.some(y=>y.c70!=null)?'연도별 산식이 달라 2027 기준으로 다시 환산하지 못했습니다. 당시 공식 70%컷만 참고하세요.':'공개된 공식 점수 입결이 없습니다.'}</p>`}
+ ${has27?`<h3>2027 기준 환산 70%컷 추이</h3><p class="s">위 표 오른쪽 열의 그래프 · 가로 점선은 학생 점수</p><svg id="trend" role="img" aria-label="2027 기준 환산 70%컷 추이"></svg>${r.years.some(y=>y.c27&&y.c27[0]!==y.c27[1])?bl(['점 = 그해 70%컷을 2027 기준으로 바꾼 값','회색 세로 막대 = 같은 70%컷의 환산 범위 ('+(r.rl||'70%컷 합격자의 영어를 2등급으로 보면 아래 끝, 1등급으로 보면 위 끝')+')','막대 아래 끝은 최저 합격 점수(최종 등록자 최저점)가 아닙니다. 최저점은 대학이 공개하지 않아 이 그래프에 없습니다'],'s'):''}`:`<p class="s">${r.years.some(y=>y.c70!=null)?'연도별 산식이 달라 2027 기준으로 다시 환산하지 못했습니다. 당시 공식 70%컷만 참고하세요.':'공개된 공식 점수 입결이 없습니다.'}</p>`}
 
  ${(r.jB&&r.jB!==r.j)||(r.jM&&r.jM!==r.j0)?`<h3>다른 가정으로 보면</h3><div class="tw"><table class="yt alt"><tr><th>가정</th><th>예상 70%컷</th><th>차이</th><th>판정</th></tr>
  <tr><td>기준<br><small>2026 60%</small></td><td>${fx(r.p)}</td><td>${sg(r.d1)}</td><td>${chip(r.j)}</td></tr>
