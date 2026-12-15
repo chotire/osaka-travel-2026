@@ -172,11 +172,12 @@ svg text{font-family:inherit}
 ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
 .filters .wide{grid-column:1/-1}
 .filters .fmb.on{border-color:var(--ink);font-weight:700}
-.fmp{grid-column:1/-1;order:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px}.fmp[hidden]{display:none}
-.fmp .fuh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.fmp .fuh div{display:flex;gap:6px}
-.fmp .fuh button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:14px;cursor:pointer}.fmp .fuh button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-.fmp h4{font-size:13px;color:var(--mute);font-weight:600;margin:10px 0 6px}
-.fmp .fuc{display:flex;flex-wrap:wrap;gap:6px}.fmp .fuc button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;cursor:pointer}.fmp .fuc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.fmw{position:relative;min-width:0}
+.fmp{position:absolute;top:calc(100% + 4px);left:0;z-index:15;min-width:100%;width:max-content;max-width:calc(100vw - 32px);background:var(--bg);border:1px solid var(--ink);border-radius:10px;box-shadow:0 8px 24px #0003;padding:6px;max-height:min(60vh,420px);overflow-y:auto;overscroll-behavior:contain}.fmp[hidden]{display:none}.fmw.r .fmp{left:auto;right:0}
+.fmp .fuh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid var(--line);position:sticky;top:-6px;background:var(--bg);padding-top:2px}
+.fmp .fuh button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap}.fmp .fuh button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.fmp h4{font-size:13px;color:var(--mute);font-weight:600;margin:8px 10px 2px}
+.fmp .fuc button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:15px;font-family:inherit;text-align:left;cursor:pointer;white-space:nowrap}.fmp .fuc button::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--mute);border-radius:5px}.fmp .fuc button[aria-pressed=true]{font-weight:700}.fmp .fuc button[aria-pressed=true]::before{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}.fmp .fuc button:hover{background:var(--plane)}
 /* lock */
 #lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
 #lock form{max-width:360px;width:100%}
@@ -466,19 +467,22 @@ const FU=MS.u;
 function mfInit(us){
  const fu=MF.find(f=>f.k==='u');fu.o=us.map(u=>[u,u]);
  const chips=o=>`<div class="fuc">${o.map(([v,t])=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>`;
- $('mfs').innerHTML=MF.map(f=>`<button type="button" class="fmb" data-mf="${f.k}" aria-expanded="false" aria-label="${f.nm} 선택">${f.all}</button><div class="fmp" data-mp="${f.k}" hidden><div class="fuh"><span class="fmn"></span><div><button type="button" data-act="all">전체 선택</button><button type="button" data-act="clr">전체 해제</button><button type="button" data-act="x" class="ok">닫기</button></div></div>${f.k==='u'?['주요 대학','그 외 수도권'].map((t,i)=>`<h4>${t}</h4>`+chips(f.o.filter(([u])=>D.rows.find(r=>r.u===u).tier===(i?'보조':'주요')))).join(''):'<div style="height:10px"></div>'+chips(f.o)}</div>`).join('');
+ $('mfs').innerHTML=MF.map((f,ix)=>`<div class="fmw${ix%2?' r':''}"><button type="button" class="fmb" data-mf="${f.k}" aria-expanded="false" aria-label="${f.nm} 선택">${f.all}</button><div class="fmp" data-mp="${f.k}" hidden><div class="fuh"><button type="button" data-act="tog">전체 선택</button><button type="button" data-act="x" class="ok">닫기</button></div>${f.k==='u'?['주요 대학','그 외 수도권'].map((t,i)=>`<h4>${t}</h4>`+chips(f.o.filter(([u])=>D.rows.find(r=>r.u===u).tier===(i?'보조':'주요')))).join(''):chips(f.o)}</div></div>`).join('');
+ const shut=()=>{document.querySelectorAll('#mfs .fmp').forEach(p=>p.hidden=true);document.querySelectorAll('#mfs .fmb').forEach(x=>x.setAttribute('aria-expanded','false'))};
+ document.addEventListener('click',e=>{if(!e.target.closest('#mfs .fmw'))shut()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
  $('mfs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.mf){const k=b.dataset.mf;document.querySelectorAll('#mfs .fmp').forEach(p=>{p.hidden=p.dataset.mp!==k||!p.hidden});document.querySelectorAll('#mfs .fmb').forEach(x=>x.setAttribute('aria-expanded',String(!document.querySelector(`#mfs .fmp[data-mp="${x.dataset.mf}"]`).hidden)));return}
+  if(b.dataset.mf){const p=b.parentNode.querySelector('.fmp'),was=p.hidden;shut();if(was){p.hidden=false;b.setAttribute('aria-expanded','true')}return}
   const p=b.closest('.fmp'),k=p.dataset.mp,f=MF.find(f=>f.k===k),S=MS[k];
-  if(b.dataset.act==='x'){p.hidden=true;document.querySelector(`#mfs .fmb[data-mf="${k}"]`).setAttribute('aria-expanded','false');return}
-  if(b.dataset.act==='all')f.o.forEach(([v])=>S.add(v));else if(b.dataset.act==='clr')S.clear();else if(b.dataset.v!=null){S.has(b.dataset.v)?S.delete(b.dataset.v):S.add(b.dataset.v)}
+  if(b.dataset.act==='x'){shut();return}
+  if(b.dataset.act==='tog'){if(S.size===f.o.length)S.clear();else f.o.forEach(([v])=>S.add(v))}else if(b.dataset.v!=null){S.has(b.dataset.v)?S.delete(b.dataset.v):S.add(b.dataset.v)}
   mfSync(k);list()};
  MF.forEach(f=>mfSync(f.k));
 }
 function mfSync(k){const f=MF.find(f=>f.k===k),S=MS[k],n=S.size,b=document.querySelector(`#mfs .fmb[data-mf="${k}"]`),p=document.querySelector(`#mfs .fmp[data-mp="${k}"]`);
  const sel=f.o.filter(([v])=>S.has(v)).map(([,t])=>t),jo=sel.join('·');
  b.textContent=!n?f.all:n===1?sel[0]:jo.length<=9?jo:`${f.nm} ${n}${k==='u'?'곳':'개'} 선택`;b.classList.toggle('on',n>0);
- p.querySelector('.fmn').textContent=n?`${f.nm} ${n}${k==='u'?'곳':'개'} 선택됨`:`${f.nm} · 여러 개 선택 가능`;p.querySelector('[data-act=clr]').disabled=!n;
+ p.querySelector('[data-act=tog]').textContent=n===f.o.length?'전체 해제':'전체 선택';
  p.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(S.has(x.dataset.v))))}
 function fuSync(){mfSync('u')}
 let LALL=false;
