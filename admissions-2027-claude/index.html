@@ -114,6 +114,7 @@ small,.s{font-size:13px;color:var(--mute)}
 .bar i{position:absolute;top:5px;height:12px;background:var(--c);border-radius:4px}
 .bar b{position:absolute;top:0;font-size:13px;font-variant-numeric:tabular-nums;line-height:22px}
 .pk{display:inline-block;font-size:11px;line-height:1.5;border-radius:5px;padding:0 5px;margin:2px 2px 0 0;font-weight:600;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}.pk.pub{color:var(--ink)}.pk.sub{border-color:var(--상향);color:var(--상향)}.pk.pct{border-color:var(--소신);color:var(--ink)}.pt td,.pt th{text-align:center;vertical-align:top}.pt td:first-child,.pt th:first-child{text-align:left}.lk{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-align:left;min-height:32px;cursor:pointer}
+.pk.sb{border-color:var(--안정);color:var(--안정)}
 .tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:4px;font-weight:500}
 /* legend */
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:4px 0 0}
@@ -247,6 +248,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
   <select id="fp" aria-label="계열"><option value="">모든 계열</option><option value="1">경영·경제·상경</option><option value="2">미디어·언론홍보</option><option value="3">자유전공·광역</option><option value="4">사회과학·기타 문과</option></select>
   <select id="fs" aria-label="입결 변동 신호"><option value="">모든 신호</option><option value="down">하락 가능 신호</option><option value="up">재상승 주의</option><option value="none">신호 없음</option></select>
   <select id="fk" aria-label="70%컷 공개 여부"><option value="">70%컷 공개 여부 전체</option><option value="all">3개년 모두 공개</option><option value="26">2026 공개</option><option value="x26">2026 대용값·백분위만</option><option value="one">공개가 1개년뿐</option></select>
+  <select id="fb" aria-label="사탐 가산"><option value="">사탐 가산 전체</option><option value="y">사탐 가산 있음</option><option value="n">사탐 가산 없음</option></select>
   <div id="fup" hidden><div class="fuh"><span id="fun">대학을 여러 곳 고를 수 있습니다</span><div><button type="button" id="fuc">전체 해제</button><button type="button" id="fux" class="ok">닫기</button></div></div><div id="ful"></div></div>
   <select id="fo" aria-label="묶는 기준"><option value="">판정별로 묶기</option><option value="u">대학별로 묶기</option></select>
  </div>
@@ -406,7 +408,7 @@ function init(){
  $('fux').onclick=()=>{$('fup').hidden=true;$('fub').setAttribute('aria-expanded','false')};
  $('fuc').onclick=()=>{FU.clear();fuSync();list()};
  $('ful').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;FU.has(u)?FU.delete(u):FU.add(u);fuSync();list()};
- ['fg','fj','fp','fs','fk','fo'].forEach(id=>$(id).onchange=list);
+ ['fg','fj','fp','fs','fk','fo','fb'].forEach(id=>$(id).onchange=list);
  $('legend').innerHTML=J.map(j=>chip(j)+`<span>${ST[j]}</span>`).join(' ');
  list();advs();
  $('et').innerHTML=`<tr><th>항목</th>${D.exam.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`+D.exam.rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i&&i===r.length-1?'<b>'+esc(v??'–')+'</b>':esc(v??'–')}</td>`).join('')}</tr>`).join('');
@@ -452,17 +454,17 @@ function combo(){
  $('picks').innerHTML=gs.map(g=>{const ps=c.picks.filter(p=>p.g===g),p=ps[0],r=D.rows[p.id]||{};
   return `<div class="gblk"><button type="button" class="pick${c.rec?' rec':''}" ${p.id!=null?`data-id="${p.id}"`:''}>
   <div class="gun">${esc(p.g)}<small>군</small></div>
-  <div><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="pm">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}</div>${chip(p.j)}</div>
+  <div><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="pm">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${r.sb?`<span class="pk sb">${esc(r.sb[0])}</span>`:''}</div>${chip(p.j)}</div>
   ${r.id!=null?gauge(r):''}<div class="why">${esc(p.why)}</div></div></button>
   ${ps.length>1?`<div class="alts"><div class="altt">${esc(g)}군 다른 후보 ${ps.length-1}곳</div>${ps.slice(1).map(alt).join('')}</div>`:''}</div>`}).join('');
 }
 function alt(p){const r=D.rows[p.id]||{};
- return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${p.why?`<div class="aw">${esc(p.why)}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
+ return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${r.sb?`<span class="pk sb">${esc(r.sb[0])}</span>`:''}${p.why?`<div class="aw">${esc(p.why)}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
 const FU=new Set();
 function fuSync(){const n=FU.size;$('fut').textContent=n?(n===1?[...FU][0]:`대학 ${n}곳 선택`):'모든 대학';$('fub').classList.toggle('on',n>0);$('fun').textContent=n?`${n}곳 선택됨`:'대학을 여러 곳 고를 수 있습니다';$('fuc').disabled=!n;document.querySelectorAll('#ful [data-u]').forEach(b=>b.setAttribute('aria-pressed',String(FU.has(b.dataset.u))))}
 function list(){
  const g=$('fg').value,j=$('fj').value,pp=$('fp').value,fs=$('fs').value,fk=$('fk').value,fo=$('fo').value;
- const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!FU.size||FU.has(r.u))&&(!pp||String(r.pr)===pp)&&(!fs||(fs==='none'?!r.sg:r.sg===fs))&&(!fk||pkf(r,fk))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
+ const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!FU.size||FU.has(r.u))&&(!$('fb').value||($('fb').value==='y')===!!r.sb)&&(!pp||String(r.pr)===pp)&&(!fs||(fs==='none'?!r.sg:r.sg===fs))&&(!fk||pkf(r,fk))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
  $('cnt').textContent=`${rs.length}개 모집단위 · 점수 여유가 큰 순`;
  if(fo==='u'){$('cnt').textContent=`${rs.length}개 모집단위 · 대학별, 점수 여유가 큰 순`;
   $('rows').innerHTML=[...new Set(D.rows.map(r=>r.u))].map(uu=>{const x=rs.filter(r=>r.u===uu);if(!x.length)return'';
@@ -488,7 +490,7 @@ function item(r,byU){
  const d=r.d1;let bar='<b style="right:0;font-size:12px;font-weight:500;color:var(--mute);background:var(--bg);padding-left:4px">산출 불가</b>';
  if(d!=null){const z=40,e=P(d),l=Math.min(z,e),w=Math.abs(e-z)||1;
   bar=`<i style="--c:var(--${esc(r.j)});left:${l}%;width:${w}%"></i><b style="${d>=0?'left:0':'right:0'}">${sg(d)}</b>`}
- return `<button type="button" class="item" data-id="${r.id}"><div><div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}${r.tier==='보조'?'<span class="tag">그 외 수도권</span>':''}${r.carry?'<span class="tag">이월 시 모집</span>':''}</div><div class="pm">${esc(r.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${byU?chip(r.j)+' ':''}${sgt(r)}${pkt(r)}</div><div class="bar" aria-label="점수 차이 ${sg(d)}">${bar}</div></button>`}
+ return `<button type="button" class="item" data-id="${r.id}"><div><div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}${r.tier==='보조'?'<span class="tag">그 외 수도권</span>':''}${r.carry?'<span class="tag">이월 시 모집</span>':''}</div><div class="pm">${esc(r.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${byU?chip(r.j)+' ':''}${sgt(r)}${r.sb?`<span class="pk sb">${esc(r.sb[0])}</span>`:''}${pkt(r)}</div><div class="bar" aria-label="점수 차이 ${sg(d)}">${bar}</div></button>`}
 function sents(t){return String(t||'').split(/\.\s+/).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean)}
 function bl(t,c){const a=Array.isArray(t)?t:sents(t);return a.length?`<ul class="b${c?' '+c:''}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 function sigItem(x){
@@ -526,6 +528,7 @@ function open(id){
  ${r.d1!=null?`<li>${chip(r.j)} 예상 70%컷보다 <b>${fx(Math.abs(r.d1))}점 ${r.d1>=0?'높음':'낮음'}</b> <span class="s">(1000점 기준)</span></li>`:'<li>예상 70%컷 산출 불가</li>'}
  ${r.j0&&r.j0!==r.j?`<li>공식 입결만 보면 ${esc(r.j0)}, 보수적으로 조정해 ${esc(r.j)}</li>`:''}
  ${r.cast!=null&&r.s!=null?`<li>사설 예측(입시캐스트) ${fx(r.cast)} · 학생이 <b>${fx(Math.abs(r.s-r.cast))}점 ${r.s>=r.cast?'높음':'낮음'}</b></li>`:''}
+ ${r.sb?`<li><span class="pk sb">${esc(r.sb[0])}</span> ${esc(r.sb[1])} <span class="s">· 학생 환산점수에 이미 반영</span></li>`:''}
  ${r.carry?'<li>수시 이월 인원이 생길 때만 모집</li>':''}
  ${r.sig&&r.sig.length?`<li>신호 ${r.sig.map(x=>`<span class="sgt ${esc(x[0])}">${esc(x[1])}</span>`).join(' ')}</li>`:''}
  ${sents(r.note).map(x=>`<li>${esc(x)}</li>`).join('')}
