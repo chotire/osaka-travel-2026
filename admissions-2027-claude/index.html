@@ -252,7 +252,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
   <select id="fs" aria-label="입결 변동 신호"><option value="">모든 신호</option><option value="down">하락 가능 신호</option><option value="up">재상승 주의</option><option value="none">신호 없음</option></select>
   <select id="fk" aria-label="70%컷 공개 여부"><option value="">70%컷 공개 여부 전체</option><option value="all">3개년 모두 공개</option><option value="26">2026 공개</option><option value="x26">2026 추정치·백분위만</option><option value="one">공개가 1개년뿐</option></select>
   <select id="fb" aria-label="사탐 가산"><option value="">사탐 가산 전체</option><option value="y">사탐 가산 있음</option><option value="n">사탐 가산 없음</option></select>
-  <div id="fup" hidden><div class="fuh"><span id="fun">대학을 여러 곳 고를 수 있습니다</span><div><button type="button" id="fuc">전체 해제</button><button type="button" id="fux" class="ok">닫기</button></div></div><div id="ful"></div></div>
+  <div id="fup" hidden><div class="fuh"><span id="fun">대학을 여러 곳 고를 수 있습니다</span><div><button type="button" id="fua">전체 선택</button><button type="button" id="fuc">전체 해제</button><button type="button" id="fux" class="ok">닫기</button></div></div><div id="ful"></div></div>
   <select id="fo" aria-label="묶는 기준"><option value="u" selected>대학별로 묶기</option><option value="">판정별로 묶기</option></select>
  </div>
  <div class="legend" id="legend"></div>
@@ -410,6 +410,7 @@ function init(){
  $('fub').onclick=()=>{const p=$('fup');p.hidden=!p.hidden;$('fub').setAttribute('aria-expanded',String(!p.hidden))};
  $('fux').onclick=()=>{$('fup').hidden=true;$('fub').setAttribute('aria-expanded','false')};
  $('fuc').onclick=()=>{FU.clear();fuSync();list()};
+ $('fua').onclick=()=>{us.forEach(u=>FU.add(u));fuSync();list()};
  $('ful').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;FU.has(u)?FU.delete(u):FU.add(u);fuSync();list()};
  ['fg','fj','fp','fs','fk','fo','fb'].forEach(id=>$(id).onchange=list);
  $('rows').addEventListener('click',e=>{const b=e.target.closest('.lmore');if(!b)return;LALL=b.dataset.all==='1';list();if(!LALL)$('list').scrollIntoView()});
