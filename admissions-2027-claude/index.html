@@ -103,7 +103,7 @@ details.altd{border-top:0;padding:8px 12px 2px}details.altd>summary{min-height:4
 /* list */
 .plane{background:var(--plane)}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 6px}
-.filters select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.filters select,.filters .fmb{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23777' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;padding:0 32px 0 12px;font-size:16px;font-family:inherit;color:var(--ink);text-align:left;-webkit-appearance:none;appearance:none;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .cnt{font-size:13px;color:var(--mute);margin:8px 0 14px}
 .lrest{font-size:13px;color:var(--mute);margin:2px 0 0 4px}.lmore{display:block;width:100%;min-height:48px;margin:20px 0 6px;border:1px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}.lhint{text-align:center;margin:0}
 .grp{margin:18px 0 6px;display:flex;align-items:baseline;gap:8px;font-weight:700}
@@ -171,12 +171,12 @@ svg text{font-family:inherit}
 .mix b{font-weight:700}
 ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
 .filters .wide{grid-column:1/-1}
-#fub{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}#fub.on{border-color:var(--ink);font-weight:700}#fub span:last-child{font-size:11px;color:var(--mute)}
-#fup{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px}#fup[hidden]{display:none}
-#fup .fuh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}#fup .fuh div{display:flex;gap:6px}
-#fup .fuh button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:14px;cursor:pointer}#fup .fuh button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-#fup h4{font-size:13px;color:var(--mute);font-weight:600;margin:10px 0 6px}
-#fup .fuc{display:flex;flex-wrap:wrap;gap:6px}#fup .fuc button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;cursor:pointer}#fup .fuc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.filters .fmb.on{border-color:var(--ink);font-weight:700}
+.fmp{grid-column:1/-1;order:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px}.fmp[hidden]{display:none}
+.fmp .fuh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.fmp .fuh div{display:flex;gap:6px}
+.fmp .fuh button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:14px;cursor:pointer}.fmp .fuh button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.fmp h4{font-size:13px;color:var(--mute);font-weight:600;margin:10px 0 6px}
+.fmp .fuc{display:flex;flex-wrap:wrap;gap:6px}.fmp .fuc button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;cursor:pointer}.fmp .fuc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 /* lock */
 #lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
 #lock form{max-width:360px;width:100%}
@@ -245,14 +245,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
  <h2>모든 모집단위 한눈에</h2>
  <p class="sub">학생 환산점수와 2027 예상 70%컷의 차이입니다. 대학마다 만점이 달라 1000점 기준으로 맞췄고, 막대가 가운데 선보다 오른쪽이면 학생 점수가 높습니다. 1점의 무게가 대학마다 달라 차이의 크기는 같은 대학 안에서 비교하는 것이 정확합니다(기본이 대학별 묶기).</p>
  <div class="filters">
-  <select id="fg" aria-label="모집군"><option value="">모든 군</option><option value="가">가군</option><option value="나">나군</option><option value="다">다군</option></select>
-  <select id="fj" aria-label="판정"><option value="">모든 판정</option><option>안정</option><option>적정</option><option>소신</option><option>상향</option></select>
-  <button type="button" id="fub" aria-expanded="false" aria-controls="fup"><span id="fut">모든 대학</span><span>▼</span></button>
-  <select id="fp" aria-label="계열"><option value="">모든 계열</option><option value="1">경영·경제·상경</option><option value="2">미디어·언론홍보</option><option value="3">자유전공·광역</option><option value="4">사회과학·기타 문과</option></select>
-  <select id="fs" aria-label="입결 변동 신호"><option value="">모든 신호</option><option value="down">하락 가능 신호</option><option value="up">재상승 주의</option><option value="none">신호 없음</option></select>
-  <select id="fk" aria-label="70%컷 공개 여부"><option value="">70%컷 공개 여부 전체</option><option value="all">3개년 모두 공개</option><option value="26">2026 공개</option><option value="x26">2026 추정치·백분위만</option><option value="one">공개가 1개년뿐</option></select>
-  <select id="fb" aria-label="사탐 가산"><option value="">사탐 가산 전체</option><option value="y">사탐 가산 있음</option><option value="n">사탐 가산 없음</option></select>
-  <div id="fup" hidden><div class="fuh"><span id="fun">대학을 여러 곳 고를 수 있습니다</span><div><button type="button" id="fua">전체 선택</button><button type="button" id="fuc">전체 해제</button><button type="button" id="fux" class="ok">닫기</button></div></div><div id="ful"></div></div>
+  <div id="mfs" style="display:contents"></div>
   <select id="fo" aria-label="묶는 기준"><option value="u" selected>대학별로 묶기</option><option value="g">군별로 묶기</option><option value="">판정별로 묶기</option></select>
  </div>
  <div class="legend" id="legend"></div>
@@ -406,13 +399,8 @@ function init(){
  $('seg').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;combo()}};
  group();
  const us=[...new Set(D.rows.map(r=>r.u))];
- $('ful').innerHTML=['주요 대학','그 외 수도권'].map((t,k)=>`<h4>${t}</h4><div class="fuc">${us.filter(u=>D.rows.find(r=>r.u===u).tier===(k?'보조':'주요')).map(u=>`<button type="button" data-u="${esc(u)}" aria-pressed="false">${esc(u)}</button>`).join('')}</div>`).join('');
- $('fub').onclick=()=>{const p=$('fup');p.hidden=!p.hidden;$('fub').setAttribute('aria-expanded',String(!p.hidden))};
- $('fux').onclick=()=>{$('fup').hidden=true;$('fub').setAttribute('aria-expanded','false')};
- $('fuc').onclick=()=>{FU.clear();fuSync();list()};
- $('fua').onclick=()=>{us.forEach(u=>FU.add(u));fuSync();list()};
- $('ful').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;FU.has(u)?FU.delete(u):FU.add(u);fuSync();list()};
- ['fg','fj','fp','fs','fk','fo','fb'].forEach(id=>$(id).onchange=list);
+ mfInit(us);
+ $('fo').onchange=list;
  $('rows').addEventListener('click',e=>{const b=e.target.closest('.lmore');if(!b)return;LALL=b.dataset.all==='1';list();if(!LALL)$('list').scrollIntoView()});
  $('legend').innerHTML=J.map(j=>chip(j)+`<span>${ST[j]}</span>`).join(' ');
  list();advs();
@@ -465,14 +453,40 @@ function combo(){
 }
 function alt(p){const r=D.rows[p.id]||{};
  return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${r.sb?`<span class="sgt bn">${esc(r.sb[0])}</span>`:''}${p.why?`<div class="aw">${esc(String(p.why).split(", ").join(" · "))}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
-const FU=new Set();
-function fuSync(){const n=FU.size;$('fut').textContent=n?(n===1?[...FU][0]:`대학 ${n}곳 선택`):'모든 대학';$('fub').classList.toggle('on',n>0);$('fun').textContent=n?`${n}곳 선택됨`:'대학을 여러 곳 고를 수 있습니다';$('fuc').disabled=!n;document.querySelectorAll('#ful [data-u]').forEach(b=>b.setAttribute('aria-pressed',String(FU.has(b.dataset.u))))}
+const MS={},MF=[
+ {k:'g',nm:'군',all:'모든 군',o:[['가','가군'],['나','나군'],['다','다군']]},
+ {k:'j',nm:'판정',all:'모든 판정',o:J.map(j=>[j,j])},
+ {k:'u',nm:'대학',all:'모든 대학',o:[]},
+ {k:'p',nm:'계열',all:'모든 계열',o:[['1','경영·경제·상경'],['2','미디어·언론홍보'],['3','자유전공·광역'],['4','사회과학·기타 문과']]},
+ {k:'s',nm:'신호',all:'모든 신호',o:[['down','하락 가능 신호'],['up','재상승 주의'],['none','신호 없음']]},
+ {k:'k',nm:'공개 여부',all:'70%컷 공개 여부 전체',o:[['all','3개년 모두 공개'],['26','2026 공개'],['x26','2026 추정치·백분위만'],['one','공개가 1개년뿐']]},
+ {k:'b',nm:'사탐 가산',all:'사탐 가산 전체',o:[['y','사탐 가산 있음'],['n','사탐 가산 없음']]}];
+MF.forEach(f=>MS[f.k]=new Set());
+const FU=MS.u;
+function mfInit(us){
+ const fu=MF.find(f=>f.k==='u');fu.o=us.map(u=>[u,u]);
+ const chips=o=>`<div class="fuc">${o.map(([v,t])=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>`;
+ $('mfs').innerHTML=MF.map(f=>`<button type="button" class="fmb" data-mf="${f.k}" aria-expanded="false" aria-label="${f.nm} 선택">${f.all}</button><div class="fmp" data-mp="${f.k}" hidden><div class="fuh"><span class="fmn"></span><div><button type="button" data-act="all">전체 선택</button><button type="button" data-act="clr">전체 해제</button><button type="button" data-act="x" class="ok">닫기</button></div></div>${f.k==='u'?['주요 대학','그 외 수도권'].map((t,i)=>`<h4>${t}</h4>`+chips(f.o.filter(([u])=>D.rows.find(r=>r.u===u).tier===(i?'보조':'주요')))).join(''):'<div style="height:10px"></div>'+chips(f.o)}</div>`).join('');
+ $('mfs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mf){const k=b.dataset.mf;document.querySelectorAll('#mfs .fmp').forEach(p=>{p.hidden=p.dataset.mp!==k||!p.hidden});document.querySelectorAll('#mfs .fmb').forEach(x=>x.setAttribute('aria-expanded',String(!document.querySelector(`#mfs .fmp[data-mp="${x.dataset.mf}"]`).hidden)));return}
+  const p=b.closest('.fmp'),k=p.dataset.mp,f=MF.find(f=>f.k===k),S=MS[k];
+  if(b.dataset.act==='x'){p.hidden=true;document.querySelector(`#mfs .fmb[data-mf="${k}"]`).setAttribute('aria-expanded','false');return}
+  if(b.dataset.act==='all')f.o.forEach(([v])=>S.add(v));else if(b.dataset.act==='clr')S.clear();else if(b.dataset.v!=null){S.has(b.dataset.v)?S.delete(b.dataset.v):S.add(b.dataset.v)}
+  mfSync(k);list()};
+ MF.forEach(f=>mfSync(f.k));
+}
+function mfSync(k){const f=MF.find(f=>f.k===k),S=MS[k],n=S.size,b=document.querySelector(`#mfs .fmb[data-mf="${k}"]`),p=document.querySelector(`#mfs .fmp[data-mp="${k}"]`);
+ const sel=f.o.filter(([v])=>S.has(v)).map(([,t])=>t),jo=sel.join('·');
+ b.textContent=!n?f.all:n===1?sel[0]:jo.length<=9?jo:`${f.nm} ${n}${k==='u'?'곳':'개'} 선택`;b.classList.toggle('on',n>0);
+ p.querySelector('.fmn').textContent=n?`${f.nm} ${n}${k==='u'?'곳':'개'} 선택됨`:`${f.nm} · 여러 개 선택 가능`;p.querySelector('[data-act=clr]').disabled=!n;
+ p.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(S.has(x.dataset.v))))}
+function fuSync(){mfSync('u')}
 let LALL=false;
 function list(){
- const g=$('fg').value,j=$('fj').value,pp=$('fp').value,fs=$('fs').value,fk=$('fk').value,fo=$('fo').value;
- const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!FU.size||FU.has(r.u))&&(!$('fb').value||($('fb').value==='y')===!!r.sb)&&(!pp||String(r.pr)===pp)&&(!fs||(fs==='none'?!r.sg:r.sg===fs))&&(!fk||pkf(r,fk))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
+ const fo=$('fo').value,M=MS;
+ const rs=D.rows.filter(r=>(!M.g.size||M.g.has(r.g))&&(!M.j.size||M.j.has(r.j))&&(!M.u.size||M.u.has(r.u))&&(!M.b.size||M.b.has(r.sb?'y':'n'))&&(!M.p.size||M.p.has(String(r.pr)))&&(!M.s.size||M.s.has(r.sg||'none'))&&(!M.k.size||[...M.k].some(v=>pkf(r,v)))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
  $('cnt').textContent=`${rs.length}개 모집단위 · 점수 여유가 큰 순`;
- const filt=g||j||FU.size||$('fb').value||pp||fs||fk,cut=!filt&&!LALL,lim=x=>cut?x.slice(0,3):x,rest=x=>cut&&x.length>3?`<div class="lrest">외 ${x.length-3}개</div>`:'';
+ const filt=MF.some(f=>M[f.k].size),cut=!filt&&!LALL,lim=x=>cut?x.slice(0,3):x,rest=x=>cut&&x.length>3?`<div class="lrest">외 ${x.length-3}개</div>`:'';
  const tail=cut?`<button type="button" class="lmore" data-all="1">전체 ${rs.length}개 모두 보기</button><p class="s lhint">군·판정·대학 등을 고르면 해당 모집단위가 전부 나옵니다.</p>`:(!filt?`<button type="button" class="lmore" data-all="0">목록 접기</button>`:'');
  if(cut)$('cnt').textContent=`${rs.length}개 모집단위 중 ${fo==='u'?'대학':fo==='g'?'군':'판정'}별 상위 3곳씩 표시`;
  else if(fo==='u')$('cnt').textContent=`${rs.length}개 모집단위 · 대학별, 점수 여유가 큰 순`;
