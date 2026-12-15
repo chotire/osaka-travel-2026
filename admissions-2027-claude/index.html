@@ -107,7 +107,7 @@ details.altd{border-top:0;padding:8px 12px 2px}details.altd>summary{min-height:4
 .cnt{font-size:13px;color:var(--mute);margin:8px 0 14px}
 .lrest{font-size:13px;color:var(--mute);margin:2px 0 0 4px}.lmore{display:block;width:100%;min-height:48px;margin:20px 0 6px;border:1px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}.lhint{text-align:center;margin:0}
 .grp{margin:18px 0 6px;display:flex;align-items:baseline;gap:8px;font-weight:700}
-.grp small{font-weight:400}
+.grp small{font-weight:400}.grp.grpg{font-size:20px;margin:30px 0 0;padding:12px 0 0;border-top:2px solid var(--ink)}.grp.grpg:first-child{margin-top:14px}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg);border:0;border-radius:12px;padding:12px 14px;margin:0 0 6px;cursor:pointer;min-height:56px}
 .item:hover{outline:1px solid var(--ink)}
 .item .pm{font-size:16px}
@@ -479,9 +479,11 @@ function list(){
  if(fo==='u'){
   $('rows').innerHTML=[...new Set(D.rows.map(r=>r.u))].map(uu=>{const x=rs.filter(r=>r.u===uu);if(!x.length)return'';
    return `<div class="grp">${esc(uu)}<small>${x.length}개 · ${J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ')}</small></div>`+lim(x).map(r=>item(r,1)).join('')+rest(x)}).join('')+tail;return}
- if(fo==='g'){if(!cut)$('cnt').textContent=`${rs.length}개 모집단위 · 군별, 점수 여유가 큰 순`;
+ if(fo==='g'){$('cnt').textContent=cut?`${rs.length}개 모집단위 중 군·대학별 상위 1곳씩 표시`:`${rs.length}개 모집단위 · 군별·대학별, 점수 여유가 큰 순`;
+  const jc=x=>J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ');
   $('rows').innerHTML=['가','나','다'].map(gg=>{const x=rs.filter(r=>r.g===gg);if(!x.length)return'';
-   return `<div class="grp">${gg}군<small>${x.length}개 · ${J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ')}</small></div>`+lim(x).map(r=>item(r,1)).join('')+rest(x)}).join('')+tail;return}
+   return `<div class="grp grpg">${gg}군<small>${x.length}개 · ${jc(x)}</small></div>`+[...new Set(D.rows.map(r=>r.u))].map(uu=>{const y=x.filter(r=>r.u===uu);if(!y.length)return'';
+    return `<div class="grp">${esc(uu)}<small>${y.length}개 · ${jc(y)}</small></div>`+(cut?y.slice(0,1):y).map(r=>item(r,1)).join('')+(cut&&y.length>1?`<div class="lrest">외 ${y.length-1}개</div>`:'')}).join('')}).join('')+tail;return}
  $('rows').innerHTML=J.map(jj=>{const x=rs.filter(r=>r.j===jj);if(!x.length)return'';
   return `<div class="grp">${chip(jj)}<small>${ST[jj]} · ${x.length}개</small></div>`+lim(x).map(r=>item(r)).join('')+rest(x)}).join('')+tail;
 }
