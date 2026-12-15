@@ -248,7 +248,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
   <button type="button" id="fub" aria-expanded="false" aria-controls="fup"><span id="fut">모든 대학</span><span>▼</span></button>
   <select id="fp" aria-label="계열"><option value="">모든 계열</option><option value="1">경영·경제·상경</option><option value="2">미디어·언론홍보</option><option value="3">자유전공·광역</option><option value="4">사회과학·기타 문과</option></select>
   <select id="fs" aria-label="입결 변동 신호"><option value="">모든 신호</option><option value="down">하락 가능 신호</option><option value="up">재상승 주의</option><option value="none">신호 없음</option></select>
-  <select id="fk" aria-label="70%컷 공개 여부"><option value="">70%컷 공개 여부 전체</option><option value="all">3개년 모두 공개</option><option value="26">2026 공개</option><option value="x26">2026 대용값·백분위만</option><option value="one">공개가 1개년뿐</option></select>
+  <select id="fk" aria-label="70%컷 공개 여부"><option value="">70%컷 공개 여부 전체</option><option value="all">3개년 모두 공개</option><option value="26">2026 공개</option><option value="x26">2026 추정치·백분위만</option><option value="one">공개가 1개년뿐</option></select>
   <select id="fb" aria-label="사탐 가산"><option value="">사탐 가산 전체</option><option value="y">사탐 가산 있음</option><option value="n">사탐 가산 없음</option></select>
   <div id="fup" hidden><div class="fuh"><span id="fun">대학을 여러 곳 고를 수 있습니다</span><div><button type="button" id="fuc">전체 해제</button><button type="button" id="fux" class="ok">닫기</button></div></div><div id="ful"></div></div>
   <select id="fo" aria-label="묶는 기준"><option value="">판정별로 묶기</option><option value="u">대학별로 묶기</option></select>
@@ -288,7 +288,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
   <li><b>공개</b> 대학 입학처나 대학어디가가 그해 70%컷을 점수로 공개한 모집단위 수입니다(공개 수 / 전체 수).</li>
   <li><span class="pk pct">백분위만</span> 환산점수 없이 국어·수학·탐구 백분위 평균 70%컷만 공개돼 환산해서 쓴 곳입니다.</li>
   <li><span class="pk ref">참고만</span> 당시 산식이 지금과 달라 예측에 쓰지 않고 참고로만 둔 곳입니다.</li>
-  <li><span class="pk sub">대용값</span> 70%컷이 공개되지 않았거나 확보하지 못해 같은 대학·계열의 변화폭으로 대신 넣은 곳입니다. 예상 70%컷의 믿을 만한 정도가 낮습니다.</li>
+  <li><span class="pk sub">추정치</span> 70%컷이 공개되지 않았거나 확보하지 못해 같은 대학·계열의 변화폭으로 대신 넣은 곳입니다. 예상 70%컷의 믿을 만한 정도가 낮습니다.</li>
   <li><span class="pk none">없음</span> 그해 모집하지 않았거나 신설·개편으로 결과가 없는 곳입니다.</li>
  </ul>
  <p class="s">대학 이름을 누르면 아래 목록이 그 대학으로 좁혀집니다. 모집단위별 구분은 목록의 표시와 상세 화면 '최근 3개년 입결' 표에서 볼 수 있습니다. 전체 학과 목록의 '70%컷 공개' 필터로도 고를 수 있습니다.</p>
@@ -473,16 +473,16 @@ function list(){
  $('rows').innerHTML=J.map(jj=>{const x=rs.filter(r=>r.j===jj);if(!x.length)return'';
   return `<div class="grp">${chip(jj)}<small>${ST[jj]} · ${x.length}개</small></div>`+x.map(r=>item(r)).join('')}).join('');
 }
-const PKL={pub:'공개',pct:'백분위만 공개',ref:'참고만(산식 다름)',sub:'대용값',none:'결과 없음'};
+const PKL={pub:'공개',pct:'백분위만 공개',ref:'참고만(산식 다름)',sub:'추정치',none:'결과 없음'};
 function pkn(r){return r.years.filter(y=>y.k==='pub').length}
 function pkf(r,f){const k26=(r.years.find(y=>y.y===2026)||{}).k;return f==='all'?pkn(r)===3:f==='26'?k26==='pub':f==='x26'?k26!=='pub':pkn(r)<=1}
 function pkt(r){const y=r.years.find(y=>y.y===2026)||{},n=pkn(r);
- if(y.k==='sub')return '<span class="pk sub">2026 70%컷 대용값</span>';
+ if(y.k==='sub'){const t=String(y.note||'')+' '+String((r.how||{})['2026']||'');return `<span class="pk sub">2026 추정치${/계열/.test(t)?'(계열 컷)':/상승폭|변화폭|더한|차이/.test(t)?'(전년+평균 상승)':/평균/.test(t)?'(유사 학과 평균)':r.u==='세종대'?'(계열 컷)':''}</span>`}
  if(y.k==='pct')return '<span class="pk pct">2026 백분위만 공개</span>';
  if(y.k==='none'||y.k==='ref')return '<span class="pk none">2026 결과 없음</span>';
  return n===1?'<span class="pk none">70%컷 공개 1개년</span>':''}
 function pubT(){
- const c=(p,y)=>{const v=p.y[y],x=[['pct','백분위만'],['ref','참고만'],['sub','대용값'],['none','없음']].filter(a=>v[a[0]]).map(a=>`<span class="pk ${a[0]}">${a[1]} ${v[a[0]]}</span>`).join('');return `<td><b>${v.pub}</b> / ${p.n}${x?'<br>'+x:''}</td>`};
+ const c=(p,y)=>{const v=p.y[y],x=[['pct','백분위만'],['ref','참고만'],['sub','추정치'],['none','없음']].filter(a=>v[a[0]]).map(a=>`<span class="pk ${a[0]}">${a[1]} ${v[a[0]]}</span>`).join('');return `<td><b>${v.pub}</b> / ${p.n}${x?'<br>'+x:''}</td>`};
  $('pubt').innerHTML='<tr><th>대학</th><th>2024</th><th>2025</th><th>2026</th></tr>'+D.pub.map(p=>`<tr><td><button type="button" class="lk" data-u="${esc(p.u)}">${esc(p.u)}</button></td>${c(p,2024)}${c(p,2025)}${c(p,2026)}</tr>`).join('');
  $('pubt').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;FU.clear();FU.add(b.dataset.u);fuSync();$('fo').value='';list();$('list').scrollIntoView()};
 }
@@ -513,7 +513,7 @@ function calcSec(r){
  <dl class="kv"><dt>탐구 반영</dt><dd>${esc(c.tam)}</dd></dl>
  ${bl(sents(c.note).concat(['색칠한 칸이 학생(영어 2등급)에 해당','각 대학 2027학년도 정시 모집요강의 수능 반영방법을 옮긴 것','원서 접수 전에 모집요강 원문으로 다시 확인']),'s')}</details>`}
 function snipe(){
- const c=D.rows.filter(r=>(r.j==='소신'||r.j==='상향')&&r.d1!=null&&r.d1>=-15&&!r.carry&&!r.years.some(y=>/대용값/.test(y.note||'')||(y.y===2026&&y.k!=='pub'&&y.k!=='pct'))&&r.sg!=='up'&&(r.sg==='down'||(r.sig||[]).some(s=>s[1]==='추가합격 많음'))&&typeof r.n==='number'&&r.n>5);
+ const c=D.rows.filter(r=>(r.j==='소신'||r.j==='상향')&&r.d1!=null&&r.d1>=-15&&!r.carry&&!r.years.some(y=>/추정치|대용값/.test(y.note||'')||(y.y===2026&&y.k!=='pub'&&y.k!=='pct'))&&r.sg!=='up'&&(r.sg==='down'||(r.sig||[]).some(s=>s[1]==='추가합격 많음'))&&typeof r.n==='number'&&r.n>5);
  $('snl').innerHTML=['가','나','다'].map(g=>{const l=c.filter(r=>r.g===g).sort((a,b)=>b.d1-a.d1);return `<h3>${g}군 <span class="s">${l.length}곳</span></h3>`+(l.length?l.map(r=>item(r,true)).join(''):'<p class="s">기준에 맞는 곳이 없습니다.</p>')}).join('');
 }
 function open(id){
