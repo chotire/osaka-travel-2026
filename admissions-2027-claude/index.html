@@ -105,6 +105,7 @@ details.altd{border-top:0;padding:8px 12px 2px}details.altd>summary{min-height:4
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 6px}
 .filters select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
 .cnt{font-size:13px;color:var(--mute);margin:8px 0 14px}
+.lrest{font-size:13px;color:var(--mute);margin:2px 0 0 4px}.lmore{display:block;width:100%;min-height:48px;margin:20px 0 6px;border:1px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}.lhint{text-align:center;margin:0}
 .grp{margin:18px 0 6px;display:flex;align-items:baseline;gap:8px;font-weight:700}
 .grp small{font-weight:400}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg);border:0;border-radius:12px;padding:12px 14px;margin:0 0 6px;cursor:pointer;min-height:56px}
@@ -411,6 +412,7 @@ function init(){
  $('fuc').onclick=()=>{FU.clear();fuSync();list()};
  $('ful').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const u=b.dataset.u;FU.has(u)?FU.delete(u):FU.add(u);fuSync();list()};
  ['fg','fj','fp','fs','fk','fo','fb'].forEach(id=>$(id).onchange=list);
+ $('rows').addEventListener('click',e=>{const b=e.target.closest('.lmore');if(!b)return;LALL=b.dataset.all==='1';list();if(!LALL)$('list').scrollIntoView()});
  $('legend').innerHTML=J.map(j=>chip(j)+`<span>${ST[j]}</span>`).join(' ');
  list();advs();
  $('et').innerHTML=`<tr><th>항목</th>${D.exam.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>`+D.exam.rows.map(r=>`<tr>${r.map((v,i)=>`<td>${i&&i===r.length-1?'<b>'+esc(v??'–')+'</b>':esc(v??'–')}</td>`).join('')}</tr>`).join('');
@@ -464,15 +466,20 @@ function alt(p){const r=D.rows[p.id]||{};
  return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${r.sb?`<span class="sgt bn">${esc(r.sb[0])}</span>`:''}${p.why?`<div class="aw">${esc(String(p.why).split(", ").join(" · "))}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
 const FU=new Set();
 function fuSync(){const n=FU.size;$('fut').textContent=n?(n===1?[...FU][0]:`대학 ${n}곳 선택`):'모든 대학';$('fub').classList.toggle('on',n>0);$('fun').textContent=n?`${n}곳 선택됨`:'대학을 여러 곳 고를 수 있습니다';$('fuc').disabled=!n;document.querySelectorAll('#ful [data-u]').forEach(b=>b.setAttribute('aria-pressed',String(FU.has(b.dataset.u))))}
+let LALL=false;
 function list(){
  const g=$('fg').value,j=$('fj').value,pp=$('fp').value,fs=$('fs').value,fk=$('fk').value,fo=$('fo').value;
  const rs=D.rows.filter(r=>(!g||r.g===g)&&(!j||r.j===j)&&(!FU.size||FU.has(r.u))&&(!$('fb').value||($('fb').value==='y')===!!r.sb)&&(!pp||String(r.pr)===pp)&&(!fs||(fs==='none'?!r.sg:r.sg===fs))&&(!fk||pkf(r,fk))).sort((a,b)=>(b.d1??-999)-(a.d1??-999));
  $('cnt').textContent=`${rs.length}개 모집단위 · 점수 여유가 큰 순`;
- if(fo==='u'){$('cnt').textContent=`${rs.length}개 모집단위 · 대학별, 점수 여유가 큰 순`;
+ const filt=g||j||FU.size||$('fb').value||pp||fs||fk,cut=!filt&&!LALL,lim=x=>cut?x.slice(0,3):x,rest=x=>cut&&x.length>3?`<div class="lrest">외 ${x.length-3}개</div>`:'';
+ const tail=cut?`<button type="button" class="lmore" data-all="1">전체 ${rs.length}개 모두 보기</button><p class="s lhint">군·판정·대학 등을 고르면 해당 모집단위가 전부 나옵니다.</p>`:(!filt?`<button type="button" class="lmore" data-all="0">목록 접기</button>`:'');
+ if(cut)$('cnt').textContent=`${rs.length}개 모집단위 중 ${fo==='u'?'대학':'판정'}별 상위 3곳씩 표시`;
+ else if(fo==='u')$('cnt').textContent=`${rs.length}개 모집단위 · 대학별, 점수 여유가 큰 순`;
+ if(fo==='u'){
   $('rows').innerHTML=[...new Set(D.rows.map(r=>r.u))].map(uu=>{const x=rs.filter(r=>r.u===uu);if(!x.length)return'';
-   return `<div class="grp">${esc(uu)}<small>${x.length}개 · ${J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ')}</small></div>`+x.map(r=>item(r,1)).join('')}).join('');return}
+   return `<div class="grp">${esc(uu)}<small>${x.length}개 · ${J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ')}</small></div>`+lim(x).map(r=>item(r,1)).join('')+rest(x)}).join('')+tail;return}
  $('rows').innerHTML=J.map(jj=>{const x=rs.filter(r=>r.j===jj);if(!x.length)return'';
-  return `<div class="grp">${chip(jj)}<small>${ST[jj]} · ${x.length}개</small></div>`+x.map(r=>item(r)).join('')}).join('');
+  return `<div class="grp">${chip(jj)}<small>${ST[jj]} · ${x.length}개</small></div>`+lim(x).map(r=>item(r)).join('')+rest(x)}).join('')+tail;
 }
 const PKL={pub:'공개',pct:'백분위만 공개',ref:'참고만(산식 다름)',sub:'추정치',none:'결과 없음'};
 function pkn(r){return r.years.filter(y=>y.k==='pub').length}
