@@ -60,6 +60,7 @@ small,.s{font-size:13px;color:var(--mute)}
 .gblk{display:grid;gap:0}
 .alts{margin:-6px 10px 0;padding:14px 12px 6px;background:var(--plane);border-radius:0 0 14px 14px}
 .altt{font-size:13px;color:var(--mute);font-weight:600;margin:0 0 6px}
+details.altd{border-top:0;padding:8px 12px 2px}details.altd>summary{min-height:40px;margin:0;font-weight:600}details.altd[open]>summary{margin-bottom:6px}
 .alt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:0;border-radius:10px;padding:10px 12px;margin:0 0 6px;cursor:pointer;min-height:52px}
 .alt:hover{outline:1px solid var(--ink)}
 .am{font-size:15px;font-weight:700;line-height:1.3}.aw{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.45}
@@ -457,7 +458,7 @@ function combo(){
   <div class="gun">${esc(p.g)}<small>군</small></div>
   <div><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="pm">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${r.sb?`<span class="sgt bn">${esc(r.sb[0])}</span>`:''}</div>${chip(p.j)}</div>
   ${r.id!=null?gauge(r):''}<div class="why">${bl(p.why)}</div></div></button>
-  ${ps.length>1?`<div class="alts"><div class="altt">${esc(g)}군 다른 후보 ${ps.length-1}곳</div>${ps.slice(1).map(alt).join('')}</div>`:''}</div>`}).join('');
+  ${ps.length>1?`<details class="alts altd"><summary class="altt">${esc(g)}군 다른 후보 ${ps.length-1}곳 보기</summary>${ps.slice(1).map(alt).join('')}</details>`:''}</div>`}).join('');
 }
 function alt(p){const r=D.rows[p.id]||{};
  return `<button type="button" class="alt" ${p.id!=null?`data-id="${p.id}"`:''}><div><div class="pu">${esc(p.u)} · ${nTxt(r.n)}</div><div class="am">${esc(p.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${sgt(r)}${r.sb?`<span class="sgt bn">${esc(r.sb[0])}</span>`:''}${p.why?`<div class="aw">${esc(String(p.why).split(", ").join(" · "))}</div>`:''}</div><div class="ar">${chip(p.j||r.j)}<b>${r.d1==null?'–':sg(r.d1)}</b></div></button>`}
