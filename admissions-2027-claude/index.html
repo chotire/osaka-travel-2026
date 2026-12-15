@@ -253,7 +253,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
   <select id="fk" aria-label="70%컷 공개 여부"><option value="">70%컷 공개 여부 전체</option><option value="all">3개년 모두 공개</option><option value="26">2026 공개</option><option value="x26">2026 추정치·백분위만</option><option value="one">공개가 1개년뿐</option></select>
   <select id="fb" aria-label="사탐 가산"><option value="">사탐 가산 전체</option><option value="y">사탐 가산 있음</option><option value="n">사탐 가산 없음</option></select>
   <div id="fup" hidden><div class="fuh"><span id="fun">대학을 여러 곳 고를 수 있습니다</span><div><button type="button" id="fua">전체 선택</button><button type="button" id="fuc">전체 해제</button><button type="button" id="fux" class="ok">닫기</button></div></div><div id="ful"></div></div>
-  <select id="fo" aria-label="묶는 기준"><option value="u" selected>대학별로 묶기</option><option value="">판정별로 묶기</option></select>
+  <select id="fo" aria-label="묶는 기준"><option value="u" selected>대학별로 묶기</option><option value="g">군별로 묶기</option><option value="">판정별로 묶기</option></select>
  </div>
  <div class="legend" id="legend"></div>
  <div class="cnt" id="cnt"></div>
@@ -474,11 +474,14 @@ function list(){
  $('cnt').textContent=`${rs.length}개 모집단위 · 점수 여유가 큰 순`;
  const filt=g||j||FU.size||$('fb').value||pp||fs||fk,cut=!filt&&!LALL,lim=x=>cut?x.slice(0,3):x,rest=x=>cut&&x.length>3?`<div class="lrest">외 ${x.length-3}개</div>`:'';
  const tail=cut?`<button type="button" class="lmore" data-all="1">전체 ${rs.length}개 모두 보기</button><p class="s lhint">군·판정·대학 등을 고르면 해당 모집단위가 전부 나옵니다.</p>`:(!filt?`<button type="button" class="lmore" data-all="0">목록 접기</button>`:'');
- if(cut)$('cnt').textContent=`${rs.length}개 모집단위 중 ${fo==='u'?'대학':'판정'}별 상위 3곳씩 표시`;
+ if(cut)$('cnt').textContent=`${rs.length}개 모집단위 중 ${fo==='u'?'대학':fo==='g'?'군':'판정'}별 상위 3곳씩 표시`;
  else if(fo==='u')$('cnt').textContent=`${rs.length}개 모집단위 · 대학별, 점수 여유가 큰 순`;
  if(fo==='u'){
   $('rows').innerHTML=[...new Set(D.rows.map(r=>r.u))].map(uu=>{const x=rs.filter(r=>r.u===uu);if(!x.length)return'';
    return `<div class="grp">${esc(uu)}<small>${x.length}개 · ${J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ')}</small></div>`+lim(x).map(r=>item(r,1)).join('')+rest(x)}).join('')+tail;return}
+ if(fo==='g'){if(!cut)$('cnt').textContent=`${rs.length}개 모집단위 · 군별, 점수 여유가 큰 순`;
+  $('rows').innerHTML=['가','나','다'].map(gg=>{const x=rs.filter(r=>r.g===gg);if(!x.length)return'';
+   return `<div class="grp">${gg}군<small>${x.length}개 · ${J.filter(jj=>x.some(r=>r.j===jj)).map(jj=>jj+' '+x.filter(r=>r.j===jj).length).join(' · ')}</small></div>`+lim(x).map(r=>item(r,1)).join('')+rest(x)}).join('')+tail;return}
  $('rows').innerHTML=J.map(jj=>{const x=rs.filter(r=>r.j===jj);if(!x.length)return'';
   return `<div class="grp">${chip(jj)}<small>${ST[jj]} · ${x.length}개</small></div>`+lim(x).map(r=>item(r)).join('')+rest(x)}).join('')+tail;
 }
