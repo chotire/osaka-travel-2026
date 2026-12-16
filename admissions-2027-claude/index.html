@@ -37,7 +37,7 @@ small,.s{font-size:13px;color:var(--mute)}
 .me{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 22px}
 .me div{background:var(--plane);border-radius:10px;padding:8px 4px;text-align:center}
 .me b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
-.me span{font-size:12px;color:var(--mute);display:block;line-height:1.3}
+.me span{font-size:12px;color:var(--mute);display:block;line-height:1.3}.me .mes{margin-top:5px;padding-top:5px;border-top:1px solid var(--line)}.me .mes i{font-style:normal;font-weight:700;color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));border-bottom:2px solid var(--line);margin:0 0 14px}
 .tabs button{border:0;background:none;min-height:52px;padding:8px 4px 10px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;text-align:center;line-height:1.3}
 .tabs button b{display:block;font-size:16px}.tabs button span{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -391,8 +391,8 @@ function init(){
  $('asof').textContent=`기준일 ${D.asof}${D.rev?' · '+D.rev+' 전체 재검토':''} · 대학 입학처 공식 요강·입결 기반`;
  snipe();pubT();
  const s=D.student;
- $('me').innerHTML=[['국어',s[0][3],'백분위'],['수학',s[1][3],'백분위'],['영어',s[2][4]+'등급',''],['생윤',s[3][3],'백분위'],['사문',s[4][3],'백분위']]
-  .map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b><span>${esc(x[2])||'&nbsp;'}</span></div>`).join('');
+ $('me').innerHTML=[['국어',s[0][3],'백분위',s[0][2]],['수학',s[1][3],'백분위',s[1][2]],['영어',s[2][4]+'등급','',null],['생윤',s[3][3],'백분위',s[3][2]],['사문',s[4][3],'백분위',s[4][2]]]
+  .map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b><span>${esc(x[2])||'&nbsp;'}</span><span class="mes"${x[3]!=null?'':' style="border-color:transparent"'}>${x[3]!=null?'표준 <i>'+esc(x[3])+'</i>':'&nbsp;'}</span></div>`).join('');
  const G=D.groups;
  $('gtabs').style.setProperty('--n',G.length);$('gtabs').hidden=G.length<2;
  $('gtabs').innerHTML=G.map((g,i)=>`<button type="button" role="tab" id="gt${i}" data-g="${i}" aria-selected="${i===gi}"><b>${esc(g.name)}</b><span>${esc(g.sub)}</span></button>`).join('');
