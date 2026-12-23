@@ -183,7 +183,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
 .mtt td b{display:block;font-size:15px}.mtt td small{display:block;font-size:12px}.mtt .lk{text-decoration:none;font-size:15px;font-weight:700;line-height:1.35;width:100%}.mtt .lk span{display:block;font-size:12px;font-weight:400;color:var(--mute)}.mtt .lk:hover{text-decoration:underline}
 .mtt .mtg td{background:var(--plane);font-weight:700;font-size:13px;padding:5px 8px}.mtt .mtj td{background:color-mix(in srgb,var(--hi) 20%,transparent)}
 .mth{margin:20px 0 6px}h3.mth{font-size:18px;margin-top:28px}h4.mth{font-size:15px;display:flex;justify-content:space-between;align-items:center}h4.mth .lk{font-size:13px;font-weight:400}
-.mts{table-layout:fixed}.mts th,.mts td{text-align:center;padding:8px 2px;font-size:13px}.mts th:first-child,.mts td:first-child{text-align:left;color:var(--mute);width:15%}.mts tr:first-child td{font-size:12px;line-height:1.35}.mts.mta tr td{font-size:14px}
+.mts{table-layout:fixed}.mts th,.mts td{text-align:center;padding:8px 2px;font-size:13px}.mts th:first-child,.mts td:first-child{text-align:left;color:var(--mute);width:15%}.mts tr:first-child td{font-size:12px;line-height:1.35}.mts.mta tr td{font-size:14px}.mts.mta td:last-child{text-align:left;line-height:1.5}
 #mtpc{margin-top:10px}#mtpc b{font-size:18px;margin:0}
 #mtd details>summary{min-height:48px;gap:8px;font-size:15px}#mtd summary small{font-weight:400;flex:none}#mtd .kv{grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;margin:2px 0 14px;font-variant-numeric:tabular-nums}
 /* lock */
@@ -259,7 +259,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
  <table class="mts mta" id="mta"></table>
  <h4 class="mth">학과별 전체 항목 <button type="button" class="lk" id="mtall">모두 펼치기</button></h4>
  <div id="mtd"></div>
- <ul class="b s"><li>누백: 전국 상위 누적 백분위(%). 작을수록 높은 성적</li><li>'–'는 인쇄본에도 빈칸인 곳. '표시'·'전형총점'·'제2외국어'는 모두 빈칸이라 생략</li></ul>
+ <ul class="b s"><li>누백: 전국 상위 누적 백분위(%). 작을수록 높은 성적</li><li>'–'는 인쇄본에도 빈칸인 곳. 표시, 전형총점, 제2외국어, 경쟁률(추가합격), 반영방법, 비고는 모두 빈칸이라 생략</li></ul>
 </div></section>
 <section class="band plane" id="adv" hidden><div class="w">
  <h2>대학별 유불리</h2>
@@ -451,7 +451,7 @@ function meet(){
 const S=M.score;
  $('mts').innerHTML=`<thead><tr><th>구분</th>${S.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`+S.rows.map(r=>`<tr>${r.map(c=>`<td>${c===''?'–':esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
  $('mtpc').innerHTML=M.pct.map(p=>`<div><span>백분위 · ${esc(p[0])}</span><b>${esc(p[1])}</b></div>`).join('');
- $('mta').innerHTML='<tbody>'+M.apply.map(a=>`<tr><td>${esc(a[0])}군</td>${a[1].map(u=>`<td>${esc(u)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+ $('mta').innerHTML='<tbody>'+M.apply.map(a=>`<tr><td>${esc(a[0])}군</td><td>${a[1].map(esc).join(' · ')}</td></tr>`).join('')+'</tbody>';
  $('mtd').innerHTML=R.map(x=>{const q=x.ps.split(' · ');
   return `<details><summary><small>${esc(x.g)}</small><span>${esc(x.u)} ${esc(x.m)}</span></summary><dl class="kv">`+[['출처',x.src],['군',x.g+'군'],['판정',x.j+(x.k!==x.j?` (선생님 설명: ${x.k}으로 읽기)`:'')],['학과(인쇄 표기)',x.pm],['계열',x.field],['전형',x.type],['지역',x.area],['모집',x.n+'명'],['반영비율<br>(국/수/영/탐)',x.ratio],['합격률',q[0]],['유불리',q[1]],['영어',q[2]],['내 점수',fx(x.s)],['기준 점수',fx(x.c)],['차이','+'+fx(x.df)],['차이율(차이÷총점)',x.pc],['70%컷 누백<br>(26/25/24학년도)',x.hist],['내 누백<br>(전체/계열)',x.me],['누백 기준<br>(적정/예상/소신)',x.nb]].map(([a,b])=>`<dt>${a}</dt><dd>${v(b)}</dd>`).join('')+'</dl></details>'}).join('');
  $('mtall').onclick=()=>{const a=[...$('mtd').children],f=a.some(e=>!e.open);a.forEach(e=>e.open=f);$('mtall').textContent=f?'모두 접기':'모두 펼치기'};
