@@ -319,24 +319,24 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
 </div></section>
 <section class="band" id="snipe"><div class="w">
  <h2>스나이핑 후보</h2>
- <p class="sub">예상 70%컷에는 조금 못 미치지만 올해 합격선이 내려갈 신호가 있거나 추가합격이 많이 도는 모집단위입니다.</p>
- <p class="note">스나이핑은 상향 카드 한 장에만 쓰는 방법입니다. 재수가 어려운 학생은 나머지 두 장을 안정·적정으로 먼저 정한 뒤에 고릅니다. 아래 신호는 과거 입결에서 계산한 경향이고, 급등한 다음 해에 내려간 경우는 열에 여섯 정도라 빗나갈 수 있습니다.</p>
+ <p class="sub">판정이 '소신'인 곳 중에서 올해 합격선이 내려갈 신호가 있거나 추가합격이 많이 도는 곳입니다. 상향은 뺐습니다.</p>
+ <div class="sum"><ul class="b" id="snsum"></ul></div>
  <div id="snl"></div>
- <h3>후보를 고른 기준</h3>
- <ul class="l">
-  <li>판정이 소신 또는 상향이고, 학생 점수가 예상 70%컷보다 15점(1000점 기준) 넘게 낮지 않은 곳</li>
-  <li>'하락 가능' 신호(2026 입결이 같은 대학 다른 학과보다 유독 많이 오름, 경쟁률은 줄었는데 입결은 상대적으로 높게 나옴, 모집인원 증가)가 있거나 최근 2개년 평균 추가합격률이 150% 이상인 곳</li>
-  <li>'재상승 주의' 신호가 있는 곳, 모집인원 5명 이하, 이월 시에만 뽑는 곳, 2026 입결을 확보하지 못한 곳은 뺐습니다</li>
+ <details class="sec"><summary>후보를 고른 기준</summary>
+ <ul class="b">
+  <li>판정이 <b>소신</b>인 곳만 (상향 제외)</li>
+  <li>'하락 가능' 신호가 있거나, 최근 2개년 평균 추가합격률 150% 이상</li>
+  <li>하락 가능 신호: 지난해 합격선이 같은 대학 다른 학과보다 유독 많이 오름 / 경쟁률은 줄었는데 합격선은 상대적으로 높음 / 모집인원 증가</li>
+  <li>뺀 곳: '재상승 주의' 신호, 모집인원 5명 이하, 이월 시에만 모집, 2026 입결 미확보</li>
+ </ul></details>
+ <details class="sec"><summary>접수 기간에 확인할 것</summary>
+ <ul class="b">
+  <li><b>모의지원 등수</b>: 모집인원 + 최근 추가합격 인원 안에 들어야 함. 밖이면 신호가 있어도 접기</li>
+  <li><b>마감 직전 경쟁률</b>: 작년 최종보다 뚜렷이 낮은지 확인. 막판에 몰리는 일이 흔해 이것만 보고 정하지 않기</li>
+  <li><b>같은 대학 비슷한 학과와 비교</b>: 옆 학과보다 눈에 띄게 낮을 때만 의미 있음</li>
+  <li><b>수시 이월 발표 뒤 인원</b>: 늘면 유리, 줄면 후보에서 빼기</li>
  </ul>
- <h3>접수 기간에 확인할 것</h3>
- <ol class="l">
-  <li><b>모의지원에서 내 등수.</b>모집인원에 최근 추가합격 인원을 더한 등수 안에 드는지 봅니다. 그 밖이면 신호가 있어도 접습니다.</li>
-  <li><b>마감 직전 경쟁률.</b>마지막으로 공개된 경쟁률이 작년 최종 경쟁률(상세 화면의 3개년 입결)보다 뚜렷이 낮은지 봅니다. 다만 낮은 경쟁률을 보고 막판에 몰리는 일이 흔해, 경쟁률 하나만 보고 정하지 않습니다.</li>
-  <li><b>같은 대학의 비슷한 학과와 비교.</b>옆 학과보다 눈에 띄게 낮을 때만 의미가 있습니다. 대학 전체가 낮으면 다 같이 막판에 오릅니다.</li>
-  <li><b>모집인원 5명 이하는 피합니다.</b>한두 명의 지원으로 합격선이 크게 움직여 예측이 맞지 않습니다.</li>
-  <li><b>수시 이월 발표 뒤 인원.</b>이월로 인원이 늘어난 곳은 유리해지고, 줄어든 곳은 후보에서 뺍니다.</li>
- </ol>
- <p class="s">실시간 경쟁률과 모의지원 등수는 이 페이지에 담을 수 없어 접수 기간에 직접 확인해야 합니다. 후보를 누르면 3개년 입결과 신호의 근거가 나옵니다.</p>
+ <p class="s">실시간 경쟁률과 모의지원 등수는 이 페이지에 없어 직접 확인해야 합니다.</p></details>
 </div></section>
 <section class="band" id="warn"><div class="w">
  <h2>지원 전 주의사항</h2>
@@ -565,11 +565,11 @@ function pubT(){
  $('pubt').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;FU.clear();FU.add(b.dataset.u);fuSync();$('fo').value='';list();$('list').scrollIntoView()};
 }
 function addTxt(r){return r.addavg==null?'미확인':`평균 ${Math.round(r.addavg)}%`+(r.adds&&r.adds.length?` (${r.adds.filter(a=>a.rate!=null).length}개년)`:'')}
-function item(r,byU){
+function item(r,byU,ex){
  const d=r.d1;let bar='<b style="right:0;font-size:12px;font-weight:500;color:var(--mute);background:var(--bg);padding-left:4px">산출 불가</b>';
  if(d!=null){const z=40,e=P(d),l=Math.min(z,e),w=Math.abs(e-z)||1;
   bar=`<i style="--c:var(--${esc(r.j)});left:${l}%;width:${w}%"></i><b style="${d>=0?'left:0':'right:0'}">${sg(d)}</b>`}
- return `<button type="button" class="item" data-id="${r.id}"><div><div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}${r.tier==='보조'?'<span class="tag">그 외 수도권</span>':''}${r.carry?'<span class="tag">이월 시 모집</span>':''}</div><div class="pm">${esc(r.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${byU?chip(r.j)+' ':''}${sgt(r)}${r.sb?`<span class="sgt bn">${esc(r.sb[0])}</span>`:''}${pkt(r)}</div><div class="bar" aria-label="점수 차이 ${sg(d)}">${bar}</div></button>`}
+ return `<button type="button" class="item" data-id="${r.id}"><div><div class="pu">${esc(r.u)} · ${esc(r.g)}군 · ${nTxt(r.n)}${r.tier==='보조'?'<span class="tag">그 외 수도권</span>':''}${r.carry?'<span class="tag">이월 시 모집</span>':''}</div><div class="pm">${esc(r.m)}</div><div class="add">추가합격률 ${addTxt(r)}</div>${byU?chip(r.j)+' ':''}${sgt(r)}${r.sb?`<span class="sgt bn">${esc(r.sb[0])}</span>`:''}${pkt(r)}${typeof ex==='string'?ex:''}</div><div class="bar" aria-label="점수 차이 ${sg(d)}">${bar}</div></button>`}
 function sents(t){return String(t||'').split(/\.\s+/).map(x=>x.trim().replace(/\.$/,'')).filter(Boolean)}
 function bl(t,c){const a=Array.isArray(t)?t:sents(t);return a.length?`<ul class="b${c?' '+c:''}">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
 function sigItem(x){
@@ -591,8 +591,15 @@ function calcSec(r){
  <dl class="kv"><dt>탐구 반영</dt><dd>${esc(c.tam)}</dd></dl>
  ${bl(sents(c.note).concat(['색칠한 칸이 학생(영어 2등급)에 해당','각 대학 2027학년도 정시 모집요강의 수능 반영방법을 옮긴 것','원서 접수 전에 모집요강 원문으로 다시 확인']),'s')}</details>`}
 function snipe(){
- const c=D.rows.filter(r=>(r.j==='소신'||r.j==='상향')&&r.d1!=null&&r.d1>=-15&&!r.carry&&!r.years.some(y=>/추정치|대용값/.test(y.note||'')||(y.y===2026&&y.k!=='pub'&&y.k!=='pct'))&&r.sg!=='up'&&(r.sg==='down'||(r.sig||[]).some(s=>s[1]==='추가합격 많음'))&&typeof r.n==='number'&&r.n>5);
- $('snl').innerHTML=['가','나','다'].map(g=>{const l=c.filter(r=>r.g===g).sort((a,b)=>b.d1-a.d1);return `<h3>${g}군 <span class="s">${l.length}곳</span></h3>`+(l.length?l.map(r=>item(r,true)).join(''):'<p class="s">기준에 맞는 곳이 없습니다.</p>')}).join('');
+ const c=D.rows.filter(r=>r.j==='소신'&&r.d1!=null&&!r.carry&&!r.years.some(y=>/추정치|대용값/.test(y.note||'')||(y.y===2026&&y.k!=='pub'&&y.k!=='pct'))&&r.sg!=='up'&&(r.sg==='down'||(r.sig||[]).some(s=>s[1]==='추가합격 많음'))&&typeof r.n==='number'&&r.n>5);
+ const W={'경쟁률↓ 상대 입결↑':'경쟁률은 줄었는데 합격선은 상대적으로 높음','직전 상대 급등':'지난해 합격선이 유독 많이 오름','직전 급등':'지난해 합격선이 많이 오름','모집인원 증가':'모집인원 증가'};
+ const why=r=>(r.sig||[]).map(s=>s[1]==='추가합격 많음'?'추가합격 많음 ('+((s[2]||'').match(/최근 .*?%/)||[''])[0]+')':W[s[1]]).filter(Boolean);
+ const nm=l=>l.map(r=>esc(r.u)+' '+esc(r.m)).join(', '),lo=c.filter(r=>r.d1<=-4),no=['가','나','다'].filter(g=>!c.some(r=>r.g===g));
+ $('snsum').innerHTML=[`<b>${c.length}곳</b>: ${['가','나','다'].map(g=>g+'군 '+c.filter(r=>r.g===g).length).join(' · ')}`,
+  ...(no.length?[`${no.join('·')}군은 기준에 맞는 곳이 없어 안정·적정에서 고르기`]:[]),
+  ...(lo.length?[`${nm(lo)}: 상향(−5점 미만)에 가까움`]:[]),
+  '세 장 중 <b>한 장만</b> 쓰고, 나머지 두 장은 안정·적정으로 먼저 정하기','신호는 과거 경향이라 빗나갈 수 있음 (급등한 다음 해에 내려간 경우가 열에 여섯 정도)'].map(x=>`<li>${x}</li>`).join('');
+ $('snl').innerHTML=['가','나','다'].map(g=>{const l=c.filter(r=>r.g===g).sort((a,b)=>b.d1-a.d1);return l.length?`<h3>${g}군 <span class="s">${l.length}곳</span></h3>`+l.map(r=>item(r,true,`<div class="aw">${why(r).map(esc).join('<br>')}</div>`)).join(''):''}).join('');
 }
 function open(id){
  const r=D.rows[id];if(!r)return;
