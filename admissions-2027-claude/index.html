@@ -179,13 +179,18 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
 .fmp h4{font-size:13px;color:var(--mute);font-weight:600;margin:10px 0 6px}.fmp h4:first-of-type{margin-top:0}
 .fmp .fuc{display:flex;flex-wrap:wrap;gap:6px}.fmp .fuc button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit;cursor:pointer}.fmp .fuc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 /* 담임 면담 */
-.mtt{table-layout:fixed;margin:12px 0 8px}.mtt th,.mtt td{text-align:center;vertical-align:middle;padding:9px 4px}.mtt th:first-child,.mtt td:first-child{text-align:left;width:44%;padding-left:0;padding-right:0;overflow-wrap:anywhere}.mtt td small{white-space:nowrap}.mtt .mtg td:first-child{padding-left:8px}
+.mtt{table-layout:fixed;margin:12px 0 8px}.mtt th,.mtt td{text-align:center;vertical-align:middle;padding:9px 4px}.mtt th:first-child,.mtt td:first-child{text-align:left;width:46%;padding-left:6px;padding-right:0;overflow-wrap:anywhere}.mtt td small{white-space:nowrap}.mtt .mtg td:first-child{padding-left:8px}
 .mtt td b{display:block;font-size:15px}.mtt td small{display:block;font-size:12px}.mtt .lk{text-decoration:none;font-size:15px;font-weight:700;line-height:1.35;width:100%}.mtt .lk span{display:block;font-size:12px;font-weight:400;color:var(--mute)}.mtt .lk:hover{text-decoration:underline}
 .mtt .mtg td{background:var(--plane);font-weight:700;font-size:13px;padding:5px 8px}.mtt .mtj td{background:color-mix(in srgb,var(--hi) 20%,transparent)}
 .mth{margin:20px 0 6px}h3.mth{font-size:18px;margin-top:28px}h4.mth{font-size:15px;display:flex;justify-content:space-between;align-items:center}h4.mth .lk{font-size:13px;font-weight:400}
 .mts{table-layout:fixed}.mts th,.mts td{text-align:center;padding:8px 2px;font-size:13px}.mts th:first-child,.mts td:first-child{text-align:left;color:var(--mute);width:15%}.mts tr:first-child td{font-size:12px;line-height:1.35}.mts.mta tr td{font-size:14px}.mts.mta td:last-child{text-align:left;line-height:1.5}
 #mtpc{margin-top:10px}#mtpc b{font-size:18px;margin:0}
-#mtd details>summary{min-height:48px;gap:8px;font-size:15px}#mtd summary small{font-weight:400;flex:none}#mtd .kv{grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+.mtf{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin:10px 0 -8px}.mtf .lk{font-size:13px}
+.mtt tr.mtm td{border-bottom:0;padding-bottom:4px}.mtt.mini tr.mtm td{border-bottom:1px solid var(--line);padding-bottom:9px}.mtt.mini tr.mtx{display:none}
+.mtt tr.mtx td,.mtt tr.mtx td:first-child{width:auto;padding:0 6px 14px;text-align:left}
+.mtx dl{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 8px;margin:0;font-size:13px;line-height:1.5}.mtx dt{color:var(--mute)}.mtx dd{margin:0;display:flex;flex-wrap:wrap;gap:0 10px}.mtx dd span{white-space:nowrap}.mtx dd i{font-style:normal;color:var(--mute);margin-right:3px}
+@media(max-width:384px){.mtt .lk{letter-spacing:-.05em}.mtx dl{font-size:12.5px;grid-template-columns:5.3em minmax(0,1fr);column-gap:5px}.mtx dt{white-space:nowrap;letter-spacing:-.06em}.mtx dd{column-gap:7px}.mtt th{letter-spacing:-.06em;white-space:nowrap;padding-left:0;padding-right:0}}
+@media(min-width:700px){.mtx dl{grid-template-columns:5.6em minmax(0,1fr) 5.6em minmax(0,1fr);gap:2px 12px}}
 /* lock */
 #lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
 #lock form{max-width:360px;width:100%}
@@ -249,16 +254,15 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
  <h2>담임 면담 결과</h2>
  <p class="sub" id="mtsub"></p>
  <div class="sum"><ul class="b" id="mtsum"></ul></div>
+ <div class="mtf"><span>+ 숫자: 기준 점수와의 차이</span><button type="button" class="lk" id="mttog" aria-pressed="true">간단히 보기</button></div>
  <table class="mtt" id="mtt"></table>
  <p class="s">합격률은 고속성장분석기가 표시한 값(우리 판정에는 쓰지 않음). 차이는 학생 점수 − 기준 점수(우리는 예상 70%컷), 1000점 기준. 학과를 누르면 우리 분석 상세가 열립니다.</p>
- <h3 class="mth">인쇄본 전체 항목</h3>
+ <h3 class="mth">성적·지원 대학 <small>인쇄본</small></h3>
  <h4 class="mth">성적</h4>
  <table class="mts" id="mts"></table>
  <div class="two" id="mtpc"></div>
  <h4 class="mth">지원 대학</h4>
  <table class="mts mta" id="mta"></table>
- <h4 class="mth">학과별 전체 항목 <button type="button" class="lk" id="mtall">모두 펼치기</button></h4>
- <div id="mtd"></div>
  <ul class="b s"><li>누백: 전국 상위 누적 백분위(%). 작을수록 높은 성적</li><li>'–'는 인쇄본에도 빈칸인 곳. 표시, 전형총점, 제2외국어, 경쟁률(추가합격), 반영방법, 비고는 모두 빈칸이라 생략</li></ul>
 </div></section>
 <section class="band plane" id="adv" hidden><div class="w">
@@ -446,15 +450,15 @@ function meet(){
   `이렇게 읽으면 <b>${R.length}곳 중 ${R.length-dif.length}곳</b>이 우리 판정과 같음`,
   ...(dif.length?[`다른 ${dif.length}곳은 노란 줄: ${dif.map(nm).join(', ')}`]:[]),
   `${R.every(x=>x.df>0)?'모든 학과에서 학생 점수가 기준 점수보다 높음':'기준 점수보다 낮은 학과 있음'} (${sg(Math.min(...R.map(x=>x.df)))} ~ ${sg(Math.max(...R.map(x=>x.df)))}점)`].map(x=>`<li>${x}</li>`).join('');
- $('mtt').innerHTML='<thead><tr><th>학과</th><th>합격률</th><th>담임 면담</th><th>우리 분석</th></tr></thead><tbody>'+['가','나','다'].map(g=>`<tr class="mtg"><td colspan="4">${g}군</td></tr>`+R.filter(x=>x.g===g).map(x=>`<tr${x.k!==o(x).j?' class="mtj"':''}><td><button type="button" class="lk" data-id="${x.id}"><span>${esc(x.u)} · ${x.n}명</span>${esc(x.m)}</button></td><td class="mtp"><b>${esc(x.ps.split(' ')[0])}</b></td><td>${chip(x.k)}<b>${sg(x.df)}</b>${x.j!==x.k?`<small>원본 ${esc(x.j)}</small>`:''}</td><td>${chip(o(x).j)}<b>${sg(o(x).d1)}</b></td></tr>`).join('')).join('')+'</tbody>';
- const v=x=>esc(x||'–');
+ const kv=a=>a.map(([k,s])=>`<span>${k?`<i>${k}</i>`:''}${esc(s&&s!=='-'?s:'–')}</span>`).join(''),sp=(s,k)=>k.map((n,i)=>[n,s.split(' / ')[i]]);
+ const more=x=>{const q=x.ps.split(' · '),ra=/^\d/.test(x.ratio)?x.ratio.split('/').map((n,i)=>['국수영탐'[i],n]):[['',x.ratio.replace(' (칸에서 잘림)','(잘림)')]];
+  return `<tr class="mtx${x.k!==o(x).j?' mtj':''}"><td colspan="4"><dl>`+[['점수',[['학생',fx(x.s)],['기준',fx(x.c)],['차이율',x.pc]]],['내 누백',sp(x.me,['전체','계열'])],['누백 기준',sp(x.nb,['적정','예상','소신'])],['70%컷 누백',sp(x.hist,["'26","'25","'24"])],['반영비율',ra],['유불리',[['',q[1]],['영어',q[2]]]],['전형',[['',[x.field,x.type,x.area].filter(Boolean).join(' · ')]]]].map(([a,b])=>`<dt>${a}</dt><dd>${kv(b)}</dd>`).join('')+'</dl></td></tr>'};
+ $('mtt').innerHTML='<thead><tr><th>학과</th><th>합격률</th><th>담임 면담</th><th>우리 분석</th></tr></thead><tbody>'+['가','나','다'].map(g=>`<tr class="mtg"><td colspan="4">${g}군</td></tr>`+R.filter(x=>x.g===g).map(x=>`<tr class="mtm${x.k!==o(x).j?' mtj':''}"><td><button type="button" class="lk" data-id="${x.id}"><span>${esc(x.u)} · ${x.n}명</span>${esc(x.m)}</button></td><td class="mtp"><b>${esc(x.ps.split(' ')[0])}</b></td><td>${chip(x.k)}<b>${sg(x.df)}</b>${x.j!==x.k?`<small>원본 ${esc(x.j)}</small>`:''}</td><td>${chip(o(x).j)}<b>${sg(o(x).d1)}</b></td></tr>${more(x)}`).join('')).join('')+'</tbody>';
 const S=M.score;
  $('mts').innerHTML=`<thead><tr><th>구분</th>${S.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`+S.rows.map(r=>`<tr>${r.map(c=>`<td>${c===''?'–':esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
  $('mtpc').innerHTML=M.pct.map(p=>`<div><span>백분위 · ${esc(p[0])}</span><b>${esc(p[1])}</b></div>`).join('');
  $('mta').innerHTML='<tbody>'+M.apply.map(a=>`<tr><td>${esc(a[0])}군</td><td>${a[1].map(esc).join(' · ')}</td></tr>`).join('')+'</tbody>';
- $('mtd').innerHTML=R.map(x=>{const q=x.ps.split(' · ');
-  return `<details><summary><small>${esc(x.g)}</small><span>${esc(x.u)} ${esc(x.m)}</span></summary><dl class="kv">`+[['출처',x.src],['군',x.g+'군'],['판정',x.j+(x.k!==x.j?` (선생님 설명: ${x.k}으로 읽기)`:'')],['학과(인쇄 표기)',x.pm],['계열',x.field],['전형',x.type],['지역',x.area],['모집',x.n+'명'],['반영비율<br>(국/수/영/탐)',x.ratio],['합격률',q[0]],['유불리',q[1]],['영어',q[2]],['내 점수',fx(x.s)],['기준 점수',fx(x.c)],['차이','+'+fx(x.df)],['차이율(차이÷총점)',x.pc],['70%컷 누백<br>(26/25/24학년도)',x.hist],['내 누백<br>(전체/계열)',x.me],['누백 기준<br>(적정/예상/소신)',x.nb]].map(([a,b])=>`<dt>${a}</dt><dd>${v(b)}</dd>`).join('')+'</dl></details>'}).join('');
- $('mtall').onclick=()=>{const a=[...$('mtd').children],f=a.some(e=>!e.open);a.forEach(e=>e.open=f);$('mtall').textContent=f?'모두 접기':'모두 펼치기'};
+ $('mttog').onclick=()=>{const f=$('mtt').classList.toggle('mini');$('mttog').textContent=f?'전체 항목 보기':'간단히 보기';$('mttog').setAttribute('aria-pressed',!f)};
 }
 function group(){
  const cs=D.groups[gi].combos;
