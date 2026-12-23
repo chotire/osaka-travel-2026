@@ -179,7 +179,7 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
 .fmp h4{font-size:13px;color:var(--mute);font-weight:600;margin:10px 0 6px}.fmp h4:first-of-type{margin-top:0}
 .fmp .fuc{display:flex;flex-wrap:wrap;gap:6px}.fmp .fuc button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit;cursor:pointer}.fmp .fuc button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 /* 담임 면담 */
-.mtt{table-layout:fixed;margin:12px 0 8px}.mtt th,.mtt td{text-align:center;vertical-align:middle;padding:9px 4px}.mtt th:first-child,.mtt td:first-child{text-align:left;width:50%}
+.mtt{table-layout:fixed;margin:12px 0 8px}.mtt th,.mtt td{text-align:center;vertical-align:middle;padding:9px 4px}.mtt th:first-child,.mtt td:first-child{text-align:left;width:44%;padding-left:0;padding-right:0;overflow-wrap:anywhere}.mtt td small{white-space:nowrap}.mtt .mtg td:first-child{padding-left:8px}
 .mtt td b{display:block;font-size:15px}.mtt td small{display:block;font-size:12px}.mtt .lk{text-decoration:none;font-size:15px;font-weight:700;line-height:1.35;width:100%}.mtt .lk span{display:block;font-size:12px;font-weight:400;color:var(--mute)}.mtt .lk:hover{text-decoration:underline}
 .mtt .mtg td{background:var(--plane);font-weight:700;font-size:13px;padding:5px 8px}.mtt .mtj td{background:color-mix(in srgb,var(--hi) 20%,transparent)}
 .mto{width:max-content;min-width:100%;font-size:13px}.mto th,.mto td{white-space:nowrap;padding:8px 10px}.mto th:first-child,.mto td:first-child{position:sticky;left:0;background:var(--bg);padding-left:0}.mto td small{display:block}
@@ -247,9 +247,9 @@ ol.l{padding-left:20px;margin:8px 0}ol.l li{margin:10px 0}ol.l b{display:block}
  <p class="sub" id="mtsub"></p>
  <div class="sum"><ul class="b" id="mtsum"></ul></div>
  <table class="mtt" id="mtt"></table>
- <p class="s">차이는 학생 점수 − 기준 점수(우리는 예상 70%컷), 1000점 기준. 학과를 누르면 우리 분석 상세가 열립니다.</p>
+ <p class="s">합격률은 고속성장분석기가 표시한 값(우리 판정에는 쓰지 않음). 차이는 학생 점수 − 기준 점수(우리는 예상 70%컷), 1000점 기준. 학과를 누르면 우리 분석 상세가 열립니다.</p>
  <details class="sec"><summary>인쇄본 수치 전체 <small>기준 점수·누백·입결</small></summary><div class="tw"><table class="mto" id="mto"></table></div>
-  <ul class="b s"><li>누백: 전국 상위 누적 백분위(%). 작을수록 높은 성적</li><li>합격률은 고속성장분석기가 표시한 값이고, 이 페이지의 판정에는 쓰지 않음</li><li>빈칸(–)은 인쇄본에도 값이 없는 곳</li></ul></details>
+  <ul class="b s"><li>누백: 전국 상위 누적 백분위(%). 작을수록 높은 성적</li><li>빈칸(–)은 인쇄본에도 값이 없는 곳</li></ul></details>
 </div></section>
 <section class="band plane" id="adv" hidden><div class="w">
  <h2>대학별 유불리</h2>
@@ -436,7 +436,7 @@ function meet(){
   `이렇게 읽으면 <b>${R.length}곳 중 ${R.length-dif.length}곳</b>이 우리 판정과 같음`,
   ...(dif.length?[`다른 ${dif.length}곳은 노란 줄: ${dif.map(nm).join(', ')}`]:[]),
   `${R.every(x=>x.df>0)?'모든 학과에서 학생 점수가 기준 점수보다 높음':'기준 점수보다 낮은 학과 있음'} (${sg(Math.min(...R.map(x=>x.df)))} ~ ${sg(Math.max(...R.map(x=>x.df)))}점)`].map(x=>`<li>${x}</li>`).join('');
- $('mtt').innerHTML='<thead><tr><th>학과</th><th>담임 면담</th><th>우리 분석</th></tr></thead><tbody>'+['가','나','다'].map(g=>`<tr class="mtg"><td colspan="3">${g}군</td></tr>`+R.filter(x=>x.g===g).map(x=>`<tr${x.k!==o(x).j?' class="mtj"':''}><td><button type="button" class="lk" data-id="${x.id}"><span>${esc(x.u)} · ${x.n}명</span>${esc(x.m)}</button></td><td>${chip(x.k)}<b>${sg(x.df)}</b>${x.j!==x.k?`<small>인쇄본 '${esc(x.j)}'</small>`:''}</td><td>${chip(o(x).j)}<b>${sg(o(x).d1)}</b></td></tr>`).join('')).join('')+'</tbody>';
+ $('mtt').innerHTML='<thead><tr><th>학과</th><th>합격률</th><th>담임 면담</th><th>우리 분석</th></tr></thead><tbody>'+['가','나','다'].map(g=>`<tr class="mtg"><td colspan="4">${g}군</td></tr>`+R.filter(x=>x.g===g).map(x=>`<tr${x.k!==o(x).j?' class="mtj"':''}><td><button type="button" class="lk" data-id="${x.id}"><span>${esc(x.u)} · ${x.n}명</span>${esc(x.m)}</button></td><td class="mtp"><b>${esc(x.ps.split(' ')[0])}</b></td><td>${chip(x.k)}<b>${sg(x.df)}</b>${x.j!==x.k?`<small>원본 ${esc(x.j)}</small>`:''}</td><td>${chip(o(x).j)}<b>${sg(o(x).d1)}</b></td></tr>`).join('')).join('')+'</tbody>';
  const v=x=>esc(x||'–');
  $('mto').innerHTML='<thead><tr>'+['학과','인쇄본 판정','내 점수','기준 점수','차이','차이율','내 누백<br>전체 / 계열','적정 / 예상 / 소신<br>누백','70%컷 누백<br>2026 / 2025 / 2024','반영비율<br>국/수/영/탐','합격률 · 유불리 · 영어'].map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+R.map(x=>`<tr><td><small>${esc(x.g)} · ${esc(x.u)}</small>${esc(x.m)}</td><td>${esc(x.j)}</td><td>${fx(x.s)}</td><td>${fx(x.c)}</td><td>+${fx(x.df)}</td><td>${v(x.pc)}</td><td>${v(x.me)}</td><td>${v(x.nb)}</td><td>${v(x.hist)}</td><td>${v(x.ratio)}</td><td>${v(x.ps)}</td></tr>`).join('')+'</tbody>';
 }
